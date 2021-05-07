@@ -63,7 +63,7 @@ The Applesoft interpreter uses little-endian addresses stored in zero page to fi
 
 Note line `110` is not an infinite loop, it branches to a different line `110` from another program.  Always follow the `POKE` commands with `GOTO`, on the same line.  Do not overwrite the old program's memory with the new one.
 
-To save a BASIC program as a binary file, first get the starting address using `PEEK(103)` and `PEEK(104)`.  Get the ending address from `PEEK(175)` and `PEEK(176)`.  Calculate the length by subtracting the start from the end and type `BSAVE MYPROGRAM,A$XXXX,L$YYYY`, where `XXXX` and `YYYY` are the hex starting address and length, respectively.  The project includes deployment scripts to do this automatically. 
+To save a BASIC program as a binary file, first get the starting address using `PEEK(103)` and `PEEK(104)`.  Get the ending address from `PEEK(175)` and `PEEK(176)`.  Calculate the length by subtracting the start from the end and type `BSAVE MYPROGRAM,A$XXXX,L$YYYY`, where `XXXX` and `YYYY` are the hex starting address and length, respectively.  The project includes deployment scripts to do this automatically.
 
 Variables
 ---------
@@ -72,18 +72,9 @@ In AppleSoft BASIC, variables are scoped by program.  Apple provided the `CHAIN`
 
 An important consequence of this is that all variables are essentially global.  Scoping is entirely dependent on programmer discipline.  To make things more difficult, only the the first two letters of a variable name are significant in AppleSoft.
 
-Identifier*|Purpose|Indexing|Scope
+Identifier (1)|Purpose|Indexing|Scope
 ----------|-------|--------|------
-X,Y|Map coordinates||global
-RM$|Realm||global
-PG$|Program to Chain||local
-NA$|Party Name||global
-CL$(4)|Class|Character|global
-RA$(4)|Race|Character|global
-DV$(4)|Armor Ready|Character|global
-DW$(4)|Weapon Ready|Character|global
-DX$(4)|Spell Ready|Character|global
-NM$(4)|Name|Character|global
+AA%|Auto Attack||COMBAT
 AB%(4)|Hit Points|Character|global
 AC%(4)|Max Hit Points|Character|global
 AD%|Gold||global
@@ -96,16 +87,19 @@ AJ%(4)|Stamina|Character|global
 AK%(4)|Charisma|Character|global
 AP$(4,8)|Items|Character,Item|global
 AX$(4,16)|Spells|Character,Spell|global
-WT%(4)|Max Level|Character|global
-WU(4)|Hit modifier|character|global
-ZA%(4)|Experience|Character|global
-FG%(6)|Flags**|Story Elements|global
+CL$(4)|Class|Character|global
+DV$(4)|Armor Ready|Character|global
+DW$(4)|Weapon Ready|Character|global
+DX$(4)|Spell Ready|Character|global
+D|Disk Number||local
+FG%(6)|Flags (2)|Story Elements|global
 FL%|Mode of Travel||global
 FO%|Mode of Travel on Entry||global
+FS%|Fast Status Mode||global
 GA|Hit Die|Monster|COMBAT
 GB|Damage|Monster|COMBAT
 GC$|Special Attack|Monster|COMBAT
-GD$|Element Type\+\+|Monster|COMBAT
+GD$|Element Type (3)|Monster|COMBAT
 GE|To Hit|Monster|COMBAT
 GF|Spell Damage|Monster|COMBAT
 GH|Spell Area of Effect|Monster|COMBAT
@@ -113,37 +107,46 @@ GI$|Spell Name|Monster|COMBAT
 GK$|Plural Suffix|Monster|COMBAT
 GM|Number|Monster|COMBAT
 GN(*)|Hit Points|Monster|COMBAT
-GP%(4)|Front Lines|Character|COMBAT
-PC%(4)|Paralysis|Character|COMBAT
-PM%(10)|Paralysis|Monster|COMBAT
 GO$|Name|Monster|COMBAT
+GP%(4)|Front Lines|Character|COMBAT
 GS|Being Attacked||COMBAT
 MA|Multiple Attack Counter||COMBAT
+MD%|Map Dirty||OUTSIDE,CHAIN
+NA$|Party Name||global
+NM$(4)|Name|Character|global
+PC%(4)|Paralysis|Character|COMBAT
+PG$|Program to Chain||local
+PM%(10)|Paralysis|Monster|COMBAT
+PN$(10)|Saved Parties||CHARACTER
+RA$(4)|Race|Character|global
+RM$|Realm||global
 SC$|Spell Type||COMBAT
 SD$|Spell Verb||COMBAT
 SE$|Spell Element||COMBAT
 WA|Weapon Damage||COMBAT
 WB|Weapon Hit||COMBAT
-WD$|Mage Weapon||COMBAT
-WI$|Holy Weapon||COMBAT
-WS%(4)|Slot Mappings|Disk|global
 WD%(4)|Drive Mappings|Disk|global
-WV%(4)|Volume Mappings|Disk|global
-D|Disk Number||local
-PN$(10)|Saved Parties||CHARACTER
+WR|Weapon Range||COMBAT
+WS%(4)|Slot Mappings|Disk|global
+WT%(4)|Max Level|Character|global
 WT%|Denizen Code||COMBAT,DUNGEON,TOWN
-WX%|Safe Dungeon Level+||DUNGEON
+WU(4)|Hit modifier|character|global
+WV%(4)|Volume Mappings|Disk|global
+WX%|Safe Dungeon Level (4)||DUNGEON
 WX%|Town Hostile||TOWN
 WY%|Dungeon Level||DUNGEON
 WY%|Ship Owner||TOWN
+X,Y|Outside Coordinates||global
+XT,YT|Inside Coordinates||DUNGEON/TOWN
+ZA%(4)|Experience|Character|global
 
-\* Array dimensions are given as the number elements.
+(1) Array dimensions are given as the number elements.
 
-\*\*  0=Fonkrakis, 1=Abyss, 2=Wornoth, 3=enlightened, 4=power of light, 5=ethereal
+(2)  0=Fonkrakis, 1=Abyss, 2=Wornoth, 3=enlightened, 4=power of light, 5=ethereal
 
-\+ Above this level monsters flee, below it they attack.
+(3) F=fire, I=ice, L=lightning, R=radiation, U=undead, M=psychic, P=poison, A=acid
 
-\+\+ F=fire, I=ice, L=lightning, R=radiation, U=undead, M=psychic, P=poison, A=acid
+(4) Above this level monsters flee, below it they attack.
 
 AppleSoft Bugs
 --------------
@@ -368,7 +371,7 @@ Terrain is saved as a nibble (every bit is precious).  The encoding is as follow
 
 Code|Town|Denizen|Outside|Dungeon
 ----|----|------|-------|-------
-0|Food|Gaurd|Pyramid|Stairs Up
+0|Food|Guard|Pyramid|Stairs Up
 1|Tree|Human|Forest|Stairs Down
 2|Pub|Elf|Mountain|Earth
 3|Shipyard|Dwarf|Swamp|Corpse
@@ -377,7 +380,7 @@ Code|Town|Denizen|Outside|Dungeon
 6|Table|Wizard|Lava|Table
 7|Library|Marine|Castle|Floor
 8|Temple|Dragon|Volcano|Door
-9|Weapons|Special Human|Dead Volcano|Lava
+9|Weapons|Special Human|Dormant Volcano|Lava
 10|Door|Special Elf|Door|Chest
 11|Warship|Special Dwarf|Warship|Mordock
 12|Fire|Special Hobbit|Iron Tower|Trap
@@ -424,11 +427,11 @@ Control Character | Story Element | Realm
 1/ctrl-A|Sage|Arrinea
 2/ctrl-B|Bakro|Arrinea
 5/ctrl-E|Archwizard|Arrinea
-6/ctrl-F|Alchemist|Arrinea
-9/ctrl-I|Red prism|Abyss
+6/ctrl-F|Alchemist|Any
+9/ctrl-I|Red prism|Fonkrakis
 12/ctrl-L|Baron X|Fonkrakis
 14/ctrl-N|Clear prism|Arrinea
-15/ctrl-O|Infant|Arrinea
+15/ctrl-O|Prodigy|Arrinea
 16/ctrl-P|Gaurdian|Wornoth
 18/ctrl-R|Gatemaster|Wornoth
 
@@ -502,11 +505,11 @@ Wornoth
 -------
 Name|Type|Coordinates
 ----|-----|-----------
-Hell City|Town|24,22
+Hellport|Town|24,22
 Damnation Docks|Town|33,48
 Inferno City|Town|4,3
 Iron Tower|Castle|39,34
-Forsaken Shaft|Dungeon|74,5
+Forsaken Mine|Dungeon|74,5
 Dungeon of Mordock|Dungeon|39,34
 
 Abyss
