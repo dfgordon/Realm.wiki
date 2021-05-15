@@ -23,12 +23,15 @@ $400-$7FF | Text Screen | System
 $800-$9B0 | Outdoor Sprites | Binary Data
 $800-$AE8 | Town Sprites | Binary Data
 $800-$FFB | Dungeon Sprites + Brushes | Binary Data
+$B00-???? | Town Back Buffer | Binary Data
 $801-$10FF | Large Merchant Programs | AppleSoft BASIC
 $B00-$10FF | Small Merchant Programs | AppleSoft BASIC
 $801-$3FFF | Character Utilities | AppleSoft BASIC
+$1000-???? | Dungeon Back Buffer | Binary Data
 $1000-$1504 | `CHAIN`(1) | AppleSoft BASIC
 $1100-$11FF | Artwork Painter, `SDP.INTRP` | Machine Code
 $1200-$136D | Calculations, `MRC3` | Machine Code
+$1400-???? | Dungeon Back Buffer | Binary Data
 $178E-$1FF5 | Terrain Painters(2) | Machine Code
 $2000-$3FFF | Graphics Screen | Binary Data
 $4000-$6CFF | Main Programs | AppleSoft BASIC
@@ -250,12 +253,11 @@ The outside interpreter is the simplest, all it has to do is paint the screen an
 Address | Decimal | Subroutine | Parameters
 --------|---------|------------|------------
 $18F0 | 6384 | Display Terrain | in: $1FFB=walk(0), sail($10), fly($20)
-||| in: $1FFC,$1FFD=map coordinates
+||| in: $1FFC,$1FFD=map address
 ||| in: $1FFE,$1FFF=X/2,Y
 ||| out: $1FFA=moved(0), blocked($10)
 $1955 | | part of main, paint screen
-$1A24 | | LDA terrain code |
-$1A2A | | LDA terrain code, other assumptions |
+$1A24 | | LDA terrain code, map aligned to page |
 $1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
 ||| in: $1FFC,$1FFD=map address
 ||| in: $1FF9=is X odd
@@ -271,7 +273,7 @@ Rough pseudocode for call 6384:
 * load terrain code, if blocked exit
 * Decrement X and Y by 4
 * Set columns/2 and rows, $1BFE=#$05, $1BFF=#$09
-* Move $04, $05 to $13E0, $13E2 - why?
+* Move $04, $05 to $13E0, $13E2 - unnecessary?
 * Loop on $1BFF
 * MRC3.$1200 (put screen address in $13DE,$13DF, using row stored in $1BFF)
 * Loop on $1BFE
@@ -291,7 +293,7 @@ Address | Decimal | Subroutine | Parameters
 $18F0 | 6384 | Display Terrain | in: $1FFB=monsters aggressive(0),fearful($10)
 ||| in: $1FF9=is X odd
 ||| in: $04,$05 = ?
-$1A24 | | LDA terrain code |
+$1A24 | | LDA terrain code, map aligned to page |
 $1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
 $1BD8 | 7128 | Find Trove | in: $1FFA,$1FFB=current X/2,Y
 ||| in: $1FFE,$1FFF=start search at X/2,Y
@@ -308,16 +310,19 @@ Address space: $178E-$1FF5
 
 This interprets the town map and the town denizens map and paints the town environment.  It handles causing the guards to pursue a party that runs afoul of the law.  It finds the monologue of a special denizen.
 
+It appears this routine makes use of a back buffer of the map at location $0B00, in connection with hostile guards.  I don't remember why this was done.
+
 Address | Decimal | Subroutine | Parameters
 --------|---------|------------|------------
+$17D8 | | get back buffer address | in: $1FFC,$1FFD=main address
+||| out: $1AFD,$1AFE=backing address
 $1900 | 6400 | Display Terrain | in: $1FFE,$1FFF=X/2,Y
 ||| in: $1FF9=is X odd
 ||| in: $1FFC,$1FFD=map address
 ||| in: $1FFB=walking (0) or sailing ($10)
 ||| in: $1FF7=peaceful (0) or hostile ($10)
 ||| out: $1FFA=moved(0) or blocked($10)
-$1A24 | | LDA terrain code |
-$1A30 | | LDA terrain code, other assumptions |
+$1A24 | | LDA terrain code, map aligned to page |
 $1AF8 | | load sprite byte | in: $1AF9,$1AFA
 $1AFC | | paint screen | in: $1AFD,$1AFE=screen address
 $1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
@@ -332,7 +337,7 @@ $1C90 | 7312 | Find Monologue | in : $1FFE,$1FFF=start search at X/2,Y
 ||| out: $04=index to monologue
 $1D23 | 7459 | Display Monologue | in : $04=index to monologue
 ||| note: map address appears hard coded
-$1D69 | | LDA terrain code | in: $1FF9=is X odd
+$1D69 | | LDA terrain code, arbitrary map address | in: $1FF9=is X odd
 ||| in: $1FFC,$1FFD=map address
 ||| in: $1FFE,$1FFF=X/2,Y
 $1FD5 | | Set map address $8352 |

@@ -6,6 +6,8 @@ Welcome to the Realm wiki!
 Wiki Contents
 -------------
 
-[Technical Page](https://github.com/dfgordon/Realm/wiki/Technical-Details) - inner workings of the code
+[Technical Page](https://github.com/dfgordon/Realm/wiki/Technical-Details) - inner workings of the code, original DOS 3.3 version
+
+[ProDOS Technical Page](https://github.com/dfgordon/realm/wiki/Technical-Details-ProDOS) - changes made in the ProDOS version
 
 [Walkthrough](https://github.com/dfgordon/Realm/wiki/Walkthrough) - how to get through the story
