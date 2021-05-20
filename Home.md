@@ -10,4 +10,6 @@ Wiki Contents
 
 [ProDOS Technical Page](https://github.com/dfgordon/realm/wiki/Technical-Details-ProDOS) - changes made in the ProDOS version
 
+[Deployment Page](https://github.com/dfgordon/Realm/wiki/Deployment) - how to deploy to disk images
+
 [Walkthrough](https://github.com/dfgordon/Realm/wiki/Walkthrough) - how to get through the story
