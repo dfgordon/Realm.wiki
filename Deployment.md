@@ -4,10 +4,10 @@ DOS 3.3 Deployment Workflow
 This is the workflow for deployment to four 5.25 inch floppy disks, using DOS 3.3.  The workflow requires using `CiderPress` on Windows, and `Virtual ][` on Macintosh.
 
 1. Prepare four disk images on the Windows side as follows:
- * `realm-master` (disk0), bootable with greeting program `GUTEN TAG`
- * `realm-dungeon` (disk1), a blank disk, do not include DOS
- * `realm-monster` (disk2), a blank disk, do not include DOS
- * `realm-setup` (disk3), bootable with greeting program `GUTEN TAG`
+    * `realm-master` (disk0), bootable with greeting program `GUTEN TAG`
+    * `realm-dungeon` (disk1), a blank disk, do not include DOS
+    * `realm-monster` (disk2), a blank disk, do not include DOS
+    * `realm-setup` (disk3), bootable with greeting program `GUTEN TAG`
 2. The content of the greeting program is not important, as it will be overwritten.
 3. Run the `deploy-binaries-dos33.py` script.  This gathers machine code, map files, and artwork, and puts them into four directories in correspondence with the four disks.
 4. Use `CiderPress` to copy the contents of the directories onto the corresponding disk images.  Use multiple selection to copy all the files for a given disk at once.
@@ -39,18 +39,14 @@ This is the workflow for deployment to a 3.5", 800K bootable floppy disk.  One m
      * Copy files `PRODOS` and `BASIC.SYSTEM` to the root directory
      * Create a directory `REALM`
         * Add subdirectories `MAPS`, `XMAPS`, `MONSTERS`, `PARTIES`, `BIN`, `PROG`
-2. Make a startup program with two lines:
- * `10 PRINT CHR$(4);"PREFIX REALM"`
- * `20 PRINT CHR$(4);"RUN PROG/LAUNCH"`
- * Save this program in the root directory as `STARTUP` and in the `REALM` directory as `START.REALM`
 3. Add files using CiderPress
- * Windows side `source/DD.TXT` and `TITLE.PIC` go to the `REALM` (remove `.TXT`)
- * Windows side `arrinea-maps` goes to `REALM/MAPS`
- * Windows side `exo-maps` goes to `REALM/XMAPS`
- * Windows side `artwork-squeezed` goes to `REALM/MONSTERS`
- * Windows side `machine-code` goes to `REALM/BIN`
- * Windows side `sprites` goes to `REALM/BIN`
- * Windows side `source/MONSTERS.TXT` goes to `REALM/MONSTERS/MONSTERS` (remove `.TXT`)
- * Windows side `source/PLIST.TXT` is not needed
+    * Windows side `source/DD.TXT` and `TITLE.PIC` go to the `REALM` (remove `.TXT`)
+    * Windows side `arrinea-maps` goes to `REALM/MAPS`
+    * Windows side `exo-maps` goes to `REALM/XMAPS`
+    * Windows side `artwork-squeezed` goes to `REALM/MONSTERS`
+    * Windows side `machine-code` goes to `REALM/BIN`
+    * Windows side `sprites` goes to `REALM/BIN`
+    * Windows side `source/MONSTERS.TXT` goes to `REALM/MONSTERS/MONSTERS` (remove `.TXT`)
+    * Windows side `source/PLIST.TXT` is not needed
 4. Move the disk image to the Macintosh, putting it in the `Virtual ][` `disk folder`
 5. Run the `deploy-bas-prodos.scpt` script.  This works the same as the DOS 3.3 version, only it is a bit simpler since there is no duplication across multiple disks.
