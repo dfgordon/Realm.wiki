@@ -1,3 +1,8 @@
+Deployment
+==========
+
+Deployment (as opposed to installation) means creating disk images from modern-side organizational structures.  The latter is something like "project source," except that nothing is ever compiled (although the BASIC is tokenized by the virtual computer).
+
 DOS 3.3 Deployment Workflow
 ===========================
 
@@ -19,7 +24,7 @@ This is the workflow for deployment to four 5.25 inch floppy disks, using DOS 3.
 Pure Windows Deployment
 -----------------------
 
-Due to the fact that, as far as I know, `AppleWin` doesn't have the same type of scripting capability as `Virtual ][`, one has to use a much more painful procedure to deploy the BASIC programs on Windows.  In particular, they must be copied one at a time to a "staging image" via `CiderPress`, and then transferred to the deployment images using vintage computing procedures.  In particular, the BASIC programs `DEPLOY0`, `DEPLOY1`, and `DEPLOY2`, are used to generate `EXEC` scripts, which in turn create the relocatable BASIC "binaries" on the deployment disks.  This process was abandoned early, and the BASIC script generators may not be up to date.
+Due to the fact that, as far as I know, `AppleWin` doesn't have the same type of scripting capability as `Virtual ][`, one has to use a much more painful procedure to deploy the BASIC programs on Windows.  In particular, they must be copied one at a time to a "staging image" via `CiderPress`, and then transferred to the deployment images using vintage computing procedures.  In particular, the BASIC programs `DEPLOY0`, `DEPLOY1`, and `DEPLOY2`, are used to generate `EXEC` scripts, which in turn create the relocated BASIC "binaries" on the deployment disks.  This process was abandoned early, and the BASIC script generators may not be up to date.
 
 Gotchas
 -------

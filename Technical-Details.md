@@ -11,7 +11,7 @@ Memory Management
 Memory Map
 ----------
 
-The upper 16K of the Apple \]\[ address space is occupied by I/O and ROM, leaving the lower 48K for RAM. Additional RAM can only be accessed via bank switching, which *Realm* does not do. The memory map for an Apple \]\[ running *Realm* is shown in the table below.  Note especially that BASIC programs are loaded a few different locations.
+The upper 16K of the Apple \]\[ address space is occupied by I/O and ROM, leaving the lower 48K for RAM. Additional RAM can only be accessed via bank switching, which *Realm* does not do. The memory map for an Apple \]\[ running *Realm* is shown in the table below.  Note especially that BASIC programs are loaded at a few different locations.
 
 Address | Usage | Format
 --------|-------|-------
@@ -25,7 +25,7 @@ $800-$AE8 | Town Sprites | Binary Data
 $800-$FFB | Dungeon Sprites + Brushes | Binary Data
 $B00-???? | Town Back Buffer | Binary Data
 $801-$10FF | Large Merchant Programs | AppleSoft BASIC
-$B00-$10FF | Small Merchant Programs | AppleSoft BASIC
+$B01-$10FF | Small Merchant Programs | AppleSoft BASIC
 $801-$3FFF | Character Utilities | AppleSoft BASIC
 $1000-???? | Dungeon Back Buffer | Binary Data
 $1000-$1504 | `CHAIN`(1) | AppleSoft BASIC
