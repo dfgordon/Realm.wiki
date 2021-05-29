@@ -298,7 +298,8 @@ $1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
 $1BD8 | 7128 | Find Trove | in: $1FFA,$1FFB=current X/2,Y
 ||| in: $1FFE,$1FFF=start search at X/2,Y
 ||| in: $1FF9=is X odd
-||| out: $04=index to trove
+||| in/out: $04=index to trove, init to 0
+||| in/out: $05=completion flag, init to 0
 
 Notes:
 * Must set `MRC3` $1202 to $1C, because vertical index is $1CFF instead of $1BFF.
@@ -334,7 +335,8 @@ $1C90 | 7312 | Find Monologue | in : $1FFE,$1FFF=start search at X/2,Y
 ||| in : $1FFA,$1FFB=current X/2,Y
 ||| in: $1FFC,$1FFD=map address
 ||| in: $1FF9=is X odd
-||| out: $04=index to monologue
+||| in/out: $04=index to monologue, init to 0
+||| in/out: $05=completion flag, init to 0
 $1D23 | 7459 | Display Monologue | in : $04=index to monologue
 ||| note: map address appears hard coded
 $1D69 | | LDA terrain code, arbitrary map address | in: $1FF9=is X odd
