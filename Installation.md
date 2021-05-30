@@ -1,3 +1,12 @@
+Installing on Emulators
+=========================
+
+Click on the links to the disk images in the [latest release](https://github.com/dfgordon/Realm/releases/latest) to download them.
+
+If you want to use DOS 3.3, you merely have to (virtually) insert the setup disk image into the emulated `disk ][` drive, which will be available by default in either `AppleWin` or `Virtual ][`.  Then boot the virtual machine.
+
+If you want to use ProDOS (recommended), you may have to configure the emulator to treat the 800K floppy as a hard drive.  If using `Virtual ][`, this is done by setting up an `OmniDrive`.  For `AppleWin`, use the `Disks` tab in the configuration window to setup the virtual hard drive.
+
 Installing on Vintage Computers
 ===============================
 

@@ -1,6 +1,8 @@
 Deployment
 ==========
 
+This page is for anyone modifying the code (if you do so, please understand the terms of the license).  If you just want to play the game see [Installation](https://github.com/dfgordon/Realm/wiki/Installation).
+
 Deployment (as opposed to installation) means creating disk images from modern-side organizational structures.  The latter is something like "project source," except that nothing is ever compiled (although the BASIC is tokenized by the virtual computer).
 
 DOS 3.3 Deployment Workflow
