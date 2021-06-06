@@ -8,9 +8,16 @@ Prologue: Leveling Up
 
 Before embarking on the first story elements, the party should get to about level 5.  The safest approach is to repeat a cycle of (i) plundering the `DUNGEON OF DARKNESS`, (ii) visiting `CASTLE BLACKMOORE` for healing and leveling up, and (iii) getting supplies and equipment in the `CITY OF OPHENIUS`.  These places are all near each other, allowing you to conserve food.
 
+If you have a thief, steal early and often.  In the `CITY OF OPHENIUS` you can steal from either the food or weapons shop until you get caught, then lead the two guards near the entrance into the food shop (one at a time), where you can get them stuck on the southwest table.  Remember to use diagonal moves, and your ability to occupy the same square as a town denizen.
+
 Once your food supply is secure, you can explore other parts of the map. Dungeon treasure is static, so to get a variety of magic items you need to explore different dungeons.  Exploring different towns and castles is only important insofar as gathering information is concerned.
 
 If you are anxious to explore the islands of Arrinea, you can probably buy or commandeer a ship before you are able to fly.  You will need to be able to fly, however, to complete the quest.
+
+Note on the Fate Cards
+----------------------
+
+Nothing in the game is truly random.  For example, if the first thing you do after booting is to encounter a monster on the first level of a dungeon, the monster will be six orcs.  Alternatively, if the first thing you do is try to steal something, you will get caught.  These outcomes are determined by Fate Cards in the hands of the One.  When you pray to the One, the top card is discarded.  Once you learn the effect of this, you can use the knowledge to your advantage, since the fate cards are reset every time you quit and re-enter the game.
 
 Part I: The Plan
 ====================
@@ -33,7 +40,7 @@ Baron, First Meeting
 
 `THE BLACK FORTRESS` is just northeast of your arrival point in Fonkrakis.  You easily find the Baron in the throne room.  When you transact with him he reveals that his enchanters have devised a `SWORD OF LIGHT` that can dispel Mordock.  The sword can channel the power of light, which is bestowed by the `HIGH PRIEST`.  Unfortunately, after attempting a noble but foolish mission in `THE ABYSS`, the High Priest was trapped there.  You must find him, and get the blessing. Apropos of this, the Baron mentions that he already has the `RED PRISM`, and that it is being kept at a secret northern base.  This is `CASTLE MODROSIA`.
 
-The Baron also tells you to see Teknius, presumably for the sword, but Teknius reveals that Ivan of `SULPHUR CITY` is handling all distribution (this plot point makes little sense to my adult mind, but I decided to let it stand).  Sulphur City is in the Abyss, so the blessing and the sword are obtained in the same Realm.
+The Baron also tells you to see Teknius, presumably for the sword, but Teknius reveals that Ivan of `SULPHUR CITY` is handling all distribution.  Sulphur City is in the Abyss, so the blessing and the sword are obtained in the same Realm.
 
 Getting to the Abyss
 --------------------
@@ -42,7 +49,7 @@ Head to the northern part of Fonkrakis and find Castle Modrosia.  The Lord in th
 
 With the key and prism in hand, enter the pyramid on the east side of Arrinea.  You will ride the rays to `THE ABYSS`.  Travel here is different, because this Realm is subterranean.  The mountains reach from the cavern floor to the cavern ceiling, so there is no flying over them.
 
-In the Abyss there are two things to do, get the blessing of the High Priest, and get the Sword of Light from Ivan's Weapons Emporium.
+In the Abyss there are two things to do, get the blessing of the High Priest, and get the Sword of Light from Ivan's Weapon Emporium.
 
 The High Priest
 ---------------
@@ -56,7 +63,7 @@ The Depths of Doom has a simple arrangement, with ladders alternating on the eas
 The Sword of Light
 ------------------
 
-To get the sword of light is fairly easy, you merely have to find Sulphur City, which is in the same cave system as the Depths of Doom.  Ivan's Weapons Emporium is announced by a townsman at the entrance, simply transact at the merchant table as usual and buy the sword.  In fact, buy one for each member of the party, if you can afford it.  You cannot steal this sword.
+To get the sword of light is fairly easy, you merely have to find Sulphur City, which is in the same cave system as the Depths of Doom.  Ivan's Weapon Emporium is announced by a townsman at the entrance, simply transact at the merchant table as usual and buy the sword.  In fact, buy one for each member of the party, if you can afford it.  You cannot steal this sword.
 
 Baron, Second Meeting
 ---------------------
@@ -96,7 +103,7 @@ Once you have been prepared by the astral spell, you can fly over the central pe
 
 Inside the Iron Tower there is a throne room, where sits the hand of Mordock, rather than the nightmare dreamer himself.  There is also a larder of souls, a dark alchemy laboratory (usual wares), a chamber of horror, and a prison.  The important denizens are the imprisoned `SIXTH SEER`, the `GUARDIAN`, and the `GATEMASTER`.  The Seer has a luxurious cell separate from the main prison.  He foresees your interaction with the guardian, and tells you to answer his question with "SOULS" (the larder is also a hint).  He also hints you will have to use a spell or potion to break down some walls.
 
-The guardian is at the exact east-west center of the tower, on its northern edge. Get to him, and answer his question as directed by the Seer. He performs a spell that lets you walk through the water to the gatemaster.  The gatemaster will recite a verse asking for the pass phrase, which is "SROTCES EERF" (this can be learned, indirectly, from the Seers in `CASTLE MODROSIA`).  After you give him the pass phrase, you are transported to the dungeon below.
+The guardian is at the exact east-west center of the tower, on its northern edge. Get to him, and answer his question as directed by the Seer. He performs a spell that lets you walk through the water to the gatemaster.  The gatemaster will recite a verse asking for the pass phrase, which is "SROTCES EERF" (this can be learned, indirectly, from the Seers in `CASTLE MODROSIA`; it means "deathless evil" in the foul language of the wraith lords).  After you give him the pass phrase, you are transported to the dungeon below.
 
 Inside the Dungeon of Mordock
 -----------------------------

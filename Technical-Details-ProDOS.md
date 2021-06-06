@@ -6,7 +6,7 @@ A ProDOS version of *Realm* was never contemplated until 2021.  The payoffs are 
 * Single 800K disk image instead of four 140K images
 * No disk swapping, assuming emulated or real machine has the right kind of drive
 * Room on the disk for each party to have their own maps
-* Compatibility with ProDOS devices such as MicroDrive Turbo (not tested as of this writing)
+* Compatibility with ProDOS devices such as MicroDrive Turbo
 
 On a personal note, I never made the switch to ProDOS in its day.  I skipped from DOS 3.3 directly to Mac circa 1988.
 

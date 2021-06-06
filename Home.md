@@ -1,7 +1,7 @@
 Welcome to the Realm wiki!
 --------------------------
 
-*Realm* is a never before released retro adventure game for the Apple II line of computers, that has been recovered from a peculiar DOS 3.3 hard drive (the Sider from First Class Peripherals), and re-worked to be friendly to today's methods of running Apple II software.  It has been tested on [Virtual II](https://www.virtualii.com/), [AppleWin](https://github.com/AppleWin/AppleWin), and a vintage Apple //e (unenhanced).
+*Realm* is a never before released retro adventure game for the Apple \]\[ line of computers, recovered from a vintage hard drive in 2021, and re-worked to be friendly to modern methods of running Apple \]\[ software.  It has been tested on [Virtual II](https://www.virtualii.com/), [AppleWin](https://github.com/AppleWin/AppleWin), and a vintage Apple //e (unenhanced).
 
 Wiki Contents
 -------------

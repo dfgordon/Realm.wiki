@@ -59,7 +59,7 @@ Windows to DOS 3.3
 
 For binary or text files, one can use `CiderPress` to write into the disk images.
 
-1. Run the `deploy-binaries-dos33.py` script.  This gathers machine code, map files, and artwork, and puts them into four directories in correspondence with the four disks.
+1. Run the `stage-binaries-dos33.py` script.  This gathers machine code, map files, and artwork, and puts them into four directories in correspondence with the four disks.
 2. Use `CiderPress` to copy the contents of the directories onto the corresponding disk images.  Use multiple selection to copy all the files for a given disk at once.
 3. Use `CiderPress` to remove the `.TXT` extension from the text files
 

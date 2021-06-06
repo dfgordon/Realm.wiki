@@ -1,30 +1,20 @@
 Installing on Emulators
 =========================
 
-Click on the links to the disk images in the [latest release](https://github.com/dfgordon/Realm/releases/latest) to download them.
-
-If you want to use DOS 3.3, you merely have to (virtually) insert the setup disk image into the emulated `disk ][` drive, which will be available by default in either `AppleWin` or `Virtual ][`.  Then boot the virtual machine.
+First install an emulator on the modern computer, such as `AppleWin` or `Virtual ][`.  Then click on the links to the disk images in the [latest release](https://github.com/dfgordon/Realm/releases/latest) to download them.
 
 If you want to use ProDOS (recommended), you may have to configure the emulator to treat the 800K floppy as a hard drive.  If using `Virtual ][`, this is done by setting up an `OmniDrive`.  For `AppleWin`, use the `Disks` tab in the configuration window to setup the virtual hard drive.
+
+If you want to use DOS 3.3, virtually insert the setup disk image into the emulated `disk ][` drive, which will be available by default in either `AppleWin` or `Virtual ][`.
+
+In either case set the emulator to use a color monitor (it may default to monochrome), then command the emulator to boot the virtual computer (there should be a button).
+
+The Apple \]\[ uses slot numbers and drive numbers to identify the "place where you put the disk."  It tries to boot from the highest slot number, drive 1.  If this goes wrong, the initial screen gets stuck.  In this case, pressing the `reset` button (on AppleWin `Ctrl-Break`) gives you a command prompt.  Typing `PR#6` tries to boot to slot 6, drive 1, which is where the DOS 3.3 version of *Realm* will usually be.  Typing `PR#7` tries to boot from slot 7, drive 1, which is where the ProDOS version of *Realm* will usually be.  Make sure the *Realm* disk is in the correct virtual drive.
 
 Installing on Vintage Computers
 ===============================
 
-*Realm* has been tested to some extent on vintage hardware.  The available setup is an Apple //e (unenhanced) with 64K of RAM.  The test setup can include combinations of:
-
-1. Orbital Systems CP/M card
-2. Disk II controller
-3. First Class Peripherals disk controller
-4. Standard 80 column card
-5. [MicroDrive Turbo](https://wiki.reactivemicro.com/MicroDrive/Turbo)
-
-The available peripherals are:
-
-1. [Floppy Emu](https://www.bigmessowires.com/floppy-emu/)
-2. Sider Hard Drive (still working!)
-3. CH products joystick (still working!)
-
-Real floppy drives are not available for testing.  I do still have a few disks, but no idea of their status.
+*Realm* has been tested to some extent on vintage hardware.  The available setup is an Apple //e (unenhanced) with 64K of RAM, but *Realm* should work on a 48K Apple \]\[ plus or higher.  The main question is what sort of data storage device to use.  Options that have been tested are as follows.
 
 MicroDrive Turbo
 ================
@@ -48,13 +38,30 @@ Floppy Emu
 
 This is probably the most authentic, barring real floppy disks.
 
-This was tested using the DOS 3.3 version of *Realm*, with the Floppy Emu hooked up to the Disk II controller.  In this configuration, unfortunately, it seems only a single drive can be emulated, so there is more emulated disk swapping during game play than one would like.
+This was tested using the DOS 3.3 version of *Realm*, with the Floppy Emu hooked up to the Disk II controller.  In this configuration, unfortunately, it seems only a single drive can be emulated, so there is more emulated disk swapping during game play than one would like.  However, BMOW recently announced a gadget to allow emulation of dual drives, which will be tested soon.
 
 To use the Floppy Emu is simple.  Just remove the micro-SD card from the Floppy Emu and put it in your modern computer.  Copy the four *Realm* DOS 3.3 disk images to the micro-SD card.  You can put them in their own folder if you like.  Boot the vintage computer from the setup disk image.
 
 Sider Hard Drive
 ================
 
-Not useful at present.  It is configured with only CP/M and DOS 3.3 partitions (DOS 3.3 works by utilizing many 140K "volumes").  While there is a provision for ProDOS, I do not know how to create the partition, given what is available today.
+This is the device that *Realm* was recovered from, and was designed to run on, but not in a very universal way.  As of this writing I am attempting to repair the power supply.  If and when it is working again I will try installing the modern version of *Realm* to both ProDOS and DOS 3.3 partitions.
 
-As a side note, this is the device that *Realm* was recovered from, and was designed to run on.  This is one reason the game had to be reworked, since a DOS 3.3 hard drive configuration would be irrelevant to almost everyone, I believe.
+Vintage Test Setup Combinations
+===============================
+
+The test setup can include combinations of:
+
+1. Orbital Systems CP/M card
+2. Disk II controller
+3. First Class Peripherals disk controller
+4. Standard 80 column card
+5. [MicroDrive Turbo](https://wiki.reactivemicro.com/MicroDrive/Turbo)
+
+The available peripherals are:
+
+1. [Floppy Emu](https://www.bigmessowires.com/floppy-emu/)
+2. Sider Hard Drive (still working!)
+3. CH products joystick (still working!)
+
+Real floppy drives are not available for testing.  I do still have a few disks, but no idea of their status.
