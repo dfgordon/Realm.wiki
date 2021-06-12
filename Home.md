@@ -15,3 +15,5 @@ Wiki Contents
 [Deployment Page](https://github.com/dfgordon/Realm/wiki/Deployment) - how to deploy to disk images
 
 [Walkthrough](https://github.com/dfgordon/Realm/wiki/Walkthrough) - how to get through the story
+
+[Screenshots](https://github.com/dfgordon/Realm/wiki/Screenshots) - some vintage Apple \]\[ graphics
