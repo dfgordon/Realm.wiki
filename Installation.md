@@ -4,7 +4,7 @@ Notes on Apple \]\[
 * The `FP` prompt, `]`, allows input of AppleSoft BASIC and operating system commands.
 * The `INT` prompt, `>`, allows input of Integer BASIC and operating system commands.
 * DOS 3.3 was the operating system on early models. It uses a flat filing system.
-* ProDOS was the operating sytstem on later models. It added hierarchical directories.
+* ProDOS was the operating sytstem on later models. It added directories and bigger disks.
 * Disk drives are plugged into *cards*, which are inserted into numbered *slots*.
 * By convention, slot 6 is for floppy drives, and slot 7 is for hard drives.
 * From either BASIC prompt, type `PR#6` to boot to slot 6, drive 1, `PR#7` to boot to slot 7, drive 1, etc..
@@ -14,7 +14,7 @@ Installing on Emulators
 
 First install an emulator on the modern computer, such as `AppleWin` or `Virtual ][`.  Then click on the links to the disk images in the [latest release](https://github.com/dfgordon/Realm/releases/latest) to download them.
 
-If you want to use ProDOS (recommended), virtually insert the 800K floppy into a suitable emulated drive. In `Virtual ][`, this is done attaching an `OmniDrive`.  In `AppleWin`, use the `Disks` tab in the configuration window to configure the 800K floppy as a hard drive.
+If you want to use ProDOS (recommended), virtually insert the 800K floppy into a suitable emulated drive. In `Virtual ][`, this is done by attaching an `OmniDrive`.  In `AppleWin`, use the `Disks` tab in the configuration window to configure the 800K floppy as a hard drive.
 
 If you want to use DOS 3.3, virtually insert the setup disk image into the emulated `disk ][` drive, which will be available by default in either `AppleWin` or `Virtual ][`.
 
@@ -30,7 +30,7 @@ MicroDrive Turbo
 
 This is probably the most playable.
 
-To install you need a Compact Flash (CF) card reader, an emulator, and [CiderPress](https://a2ciderpress.com/).  The basic idea is to "simply" copy the `REALM` directory from the 800K floppy disk image to the ProDOS volume on the CF card.
+If you have the MicroDrive *and* Floppy Emu, *and* your disk controller can handle 800K floppies, it is probably best to first copy the disk image to the Floppy Emu (see below), and then run a copy program on the vintage computer to move the `REALM` directory to the MicroDrive.  Otherwise, read on.
 
 CAUTION: the following assumes there is about 600K of free space on the CF card volume.  Also, you may want to take steps to backup the MicroDrive.
 
@@ -54,7 +54,7 @@ To prepare the Floppy Emu is simple.  Just remove the micro-SD card from the Flo
 Floppy Emu DOS 3.3
 ------------------
 
-If you have the standard Disk II controller, you can only use 5.25 inch disk images.  As a result, you must use the DOS 3.3 version of *Realm*.  Configure the Floppy Emu for either single or dual drive emulation (dual drive is much better, but you need a special hardware attachment from BMOW).  Virtually insert the *Realm* setup disk in drive 1 and reboot.
+If you have the standard Disk II controller, you can only use 5.25 inch disk images.  As a result, you must use the DOS 3.3 version of *Realm*.  Configure the Floppy Emu for either single or dual drive emulation (dual drive is much better, but you might need a special hardware attachment from BMOW).  Virtually insert the *Realm* setup disk in drive 1 and reboot.
 
 Floppy Emu ProDOS (untested)
 ----------------------------
@@ -68,7 +68,7 @@ In the following we assume you have some way to work with floppies, such as the 
 
 We assume you have access to various disk utilities such as the ProDOS `FILER`, `COPYIIPLUS`, or the Sider utilities.
 
-If you are missing the Sider utilities, or any other Apple \]\[ software, a wide range of disk images can be found on [Asimov](ftp.apple.asimov.net).
+If you are missing the Sider utilities, or any other Apple \]\[ software, a wide range of disk images can be found on [Asimov](https://www.apple.asimov.net).
 
 Sider DOS 3.3
 -------------

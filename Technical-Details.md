@@ -71,7 +71,7 @@ To save a BASIC program as a binary file, first get the starting address using `
 Variables
 ---------
 
-In AppleSoft BASIC, variables are scoped by program.  Apple provided the `CHAIN` program to hand off variables to a new program.  Rather than use Apple's `CHAIN`, *Realm* relies on the code relocation strategy discussed above, which also happens to preserve variables.
+In AppleSoft BASIC, variables are scoped by program.  Apple provided the `CHAIN` program to hand off variables to a new program.  Rather than use Apple's `CHAIN`, *Realm* relies on the code relocation strategy discussed above, which also happens to preserve variables (but see note on strings below).
 
 An important consequence of this is that all variables are essentially global.  Scoping is entirely dependent on programmer discipline.  To make things more difficult, only the the first two letters of a variable name are significant in AppleSoft.
 
@@ -151,12 +151,12 @@ ZA%(4)|Experience|Character|global
 
 (4) Above this level monsters flee, below it they attack.
 
-AppleSoft Bugs
---------------
+AppleSoft Strings
+-----------------
 
-There are various well known bugs in AppleSoft.  One major issue is that strings can become corrupted.  To save storage, string variables share common data (e.g., if two strings are the same).  When space runs out a garbage collector tries to dispose of unreferenced data.  Unfortunately this process is buggy.
+There are various well known bugs in AppleSoft.  One issue is that strings can become corrupted.  To save storage, string variables share common data (e.g., if two strings are the same).  When space runs out a garbage collector tries to dispose of unreferenced data.  Unfortunately this process is buggy.  The workaround is to invoke the garbage collector *before* space runs out.  The strategy employed in *Realm* is to run `FRE(0)` when swapping programs, and before intensive string operations.
 
-When assigning a string that needs to be persistent, we use seemingly extraneous expressions, e.g., `RM$ = "ARR"+"INEA"`, or `AP$(A,L) = LEFT$(A$+" ",LEN(A$))`.  This seems to avoid the corruption problem.  The following regular expression is useful when using a modern editor to find all AppleSoft string assignments:
+Another issue is that the *Realm* chaining system does not preserve string literals.  When assigning a string that needs to be persistent, we use seemingly extraneous expressions, e.g., `RM$ = "ARR"+"INEA"`, or `AP$(A,L) = LEFT$(A$+" ",LEN(A$))`, to force the interpreter to copy the string.  The following regular expression is useful when using a modern editor to find all AppleSoft string assignments:
 
 `[0-9:]\s+\w+\$\s*(\(.+\))?\s+\=`
 
@@ -303,6 +303,7 @@ $1BD8 | 7128 | Find Trove | in: $1FFA,$1FFB=current X/2,Y
 
 Notes:
 * Must set `MRC3` $1202 to $1C, because vertical index is $1CFF instead of $1BFF.
+* There may be a bug where fleeing monsters sometimes disappear near edges of the map.  I can recall trying to figure this out in the retro-era, but at this point choose to regard it as part of the game.
 
 Program `TOWN.INTRP2`
 ----------------------
@@ -411,7 +412,11 @@ Dungeon | 20 x 20 x 8*
 Outside
 --------
 
-The outside map files, `ARRINEA`, `FONKRAKIS`, `ABYSS`, and `WORNOTH`, consist simply of an 80 x 80 map. Only the `ARRINEA` map is dynamic. The one stored on the master disk can change if the party acquires a ship. The one on the character disk is `ARRINEA` with no ships in the water.
+The outside map files, `ARRINEA`, `FONKRAKIS`, `ABYSS`, and `WORNOTH`, consist simply of an 80 x 80 map. The maps change if any party acquires a ship, i.e., all parties share each other's ships. Maps are auto-saved upon entering a town or dungeon, while other party data is never auto-saved (this can lead to an inconsistency, but it is tolerable).
+
+***
+In the recovery state, each party had its own map of `ARRINEA`, and its own ships, but on the other hand, the game could not be saved in any other realm.  In the ProDOS version, each party has its own map of every realm, thanks to ample disk space.
+***
 
 Town
 ----
