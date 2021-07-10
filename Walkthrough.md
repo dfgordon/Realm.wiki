@@ -103,7 +103,7 @@ Once you have been prepared by the astral spell, you can fly over the central pe
 
 Inside the Iron Tower there is a throne room, where sits the hand of Mordock, rather than the nightmare dreamer himself.  There is also a larder of souls, a dark alchemy laboratory (usual wares), a chamber of horror, and a prison.  The important denizens are the imprisoned `SIXTH SEER`, the `GUARDIAN`, and the `GATEMASTER`.  The Seer has a luxurious cell separate from the main prison.  He foresees your interaction with the guardian, and tells you to answer his question with "SOULS" (the larder is also a hint).  He also hints you will have to use a spell or potion to break down some walls.
 
-The guardian is at the exact east-west center of the tower, on its northern edge. Get to him, and answer his question as directed by the Seer. He performs a spell that lets you walk through the water to the gatemaster.  The gatemaster will recite a verse asking for the pass phrase, which is "SROTCES EERF" (this can be learned, indirectly, from the Seers in `CASTLE MODROSIA`; it means "deathless evil" in the foul language of the wraith lords).  After you give him the pass phrase, you are transported to the dungeon below.
+The guardian is at the exact east-west center of the tower, on its northern edge. Get to him, and answer his question as directed by the Seer. He will then summon the `PHANTOM SHIP`.  Use the ship to reach the gatemaster, who will recite a verse asking for the pass phrase, which is "SROTCES EERF" (this can be learned, indirectly, from the Seers in `CASTLE MODROSIA`; it means "deathless evil" in the foul language of the wraith lords).  After you give him the pass phrase, you are transported to the dungeon below.
 
 Inside the Dungeon of Mordock
 -----------------------------
@@ -112,8 +112,17 @@ The dungeon is simple, after defeating a few token guardian monsters at the entr
 
 There is also a treasure room in the southwest corner of the level.  If you like, you can plunder the treasure room, and then use the long ladder up, due north of the treasure room, to go back out without facing Mordock (also, as of this writing, you can use the surfacing stone). If you do choose to face Mordock, the game will be over, one way or another.
 
-Mordock will attack with a powerful sword, one of two spells (`STONE` or `MASSACRE`), or his special attack, `NIGHTMARE SWARM`. The sword and spells are defended against in the usual way.  Enlightenment protects the party from `NIGHTMARE SWARM` the same way as a cleric's `PROTECTION` spells would (cleric spells are useless here).
+Mordock will attack with a powerful sword, one of two spells (`STONE` or `MASSACRE`), or his special attack, `NIGHTMARE SWARM`. The sword and spells are defended against in the usual way.  Only heavily stacked defenses will have much effect, however.  Enlightenment protects the party from `NIGHTMARE SWARM` the same way as a cleric's `PROTECTION` spells would (cleric spells do nothing against nightmare swarm).
 
 The only way to harm Mordock is with either the `SWORD OF LIGHT`, or with a `HOLY BLADE` wielded by a paladin, combined with the blessing of the High Priest. The `HOLY BLADE` is about one third as effective as the `SWORD OF LIGHT`.  All other attacks, including spells, will use a turn, but will have no effect.
 
 If the party manages to defeat the nightmare dreamer, a brief conclusion to the story is displayed, and the game is over.
+
+Note on Cheats
+==============
+
+Because the source is open, if you know a little BASIC cheating is easy.  In particular, you can break execution, perform manipulations from the `FP` prompt, and then resume playing.  Here are a few hints on how to do this.
+
+First of all, while *Realm* is waiting for input, you cannot break, since `GET` is used for all input. Therefore you have to rapidly hit `Ctrl-C` between inputs, and to do this, it may be necessary to slow down the emulator.  Once you break, the easiest cheats are those which involve changing BASIC variables.  For example, you can easily give yourself any spell.  With a little more understanding, you can `POKE` your own values into the map buffer, allowing you to change the terrain, add or subtract monsters, etc..  Once finished cheating, assuming you are not in combat or a transaction, `GOTO 100` resumes the program.  Before resuming you may want to clear the stack using `CALL -10621`.
+
+There is one built in cheat that you can easily find yourself.

@@ -59,7 +59,7 @@ If you have the standard Disk II controller, you can only use 5.25 inch disk ima
 Floppy Emu ProDOS (untested)
 ----------------------------
 
-If you have a disk controller that supports 3.5 inch floppy drives, configure the Floppy Emu for 3.5 inch drive emulation.  Insert the proDOS *Realm* disk image and reboot.
+If you have a disk controller that supports 3.5 inch floppy drives, configure the Floppy Emu for 3.5 inch drive emulation.  Insert the proDOS *Realm* disk image and reboot.  If the computer has 128K, playability can be improved by enabling the RAM disk during configuration.
 
 Sider Hard Drive
 ================
@@ -73,7 +73,7 @@ If you are missing the Sider utilities, or any other Apple \]\[ software, a wide
 Sider DOS 3.3
 -------------
 
-To install on the Sider's DOS 3.3 small volume partitions, use the `Image Copy` utility provided by First Class Peripherals to copy the four *Realm* disk images to the four small volume partitions of your choice.  Then (as an example) get to the `FP` prompt and type `RUN GUTEN TAG,S7,D1,V5`, supposing the Sider is in slot 7, and the setup disk image was copied to volume 5.  When the *Realm* setup menu comes up, use the `CONFIGURE` option to assign the proper volume numbers to the four *Realm* disks.  When you deploy your party, you can reboot, get to the `FP` prompt, and type `RUN GUTEN TAG,S7,D1,V2`, assuming the master disk is volume 2.
+To install on the Sider's DOS 3.3 small volume partitions, use the `Image Copy` utility provided by First Class Peripherals to copy the four *Realm* disk images to the four small volume partitions of your choice.  Then (as an example) get to the `FP` prompt and type `RUN GUTEN TAG,S7,D1,V5`, supposing the Sider is in slot 7, and the setup disk image was copied to volume 5.  When the *Realm* setup menu comes up, use the `CONFIGURE` option to assign the proper volume numbers to the four *Realm* disks (**this must be done first**).  When you deploy your party, you can reboot, get to the `FP` prompt, and type `RUN GUTEN TAG,S7,D1,V2`, assuming the master disk is volume 2.
 ***
 As a historical note, this configuration was the *Realm* development platform at the close of the retro-era.  The use of `GUTEN TAG` in the greeting program does not come from Germany, but rather my high school German class in California.
 ***
@@ -85,6 +85,8 @@ To install on one of the Sider's ProDOS partitions, you must copy the `REALM` di
 If you have the standard disk II controller, copy the subdirectories onto separate 5.25 inch floppies, and then use these to reconstruct the `REALM` directory on the Sider in piecemeal fashion.
 
 If you choose to put `REALM` on `/HARD2` (the second Sider partition), you may want to put `BASIC.SYSTEM` there as well.
+
+If the computer has 128K, playability can be improved by enabling the RAM disk during configuration.
 
 
 Vintage Test Setup Combinations

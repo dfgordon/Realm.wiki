@@ -11,7 +11,7 @@ Memory Management
 Memory Map
 ----------
 
-The upper 16K of the Apple \]\[ address space is occupied by I/O and ROM, leaving the lower 48K for RAM. Additional RAM can only be accessed via bank switching, which *Realm* does not do. The memory map for an Apple \]\[ running *Realm* is shown in the table below.  Note especially that BASIC programs are loaded at a few different locations.
+The upper 16K of the Apple \]\[ address space is occupied by I/O and ROM, leaving the lower 48K for RAM. Additional RAM can only be accessed via bank switching, which *Realm* does not do (the ProDOS version can use a RAM disk, however). The memory map for an Apple \]\[ running *Realm* is shown in the table below.  Note especially that BASIC programs are loaded at a few different locations.
 
 Address | Usage | Format
 --------|-------|-------
@@ -122,6 +122,7 @@ PG$|Program to Chain||local
 PM%(10)|Paralysis|Monster|COMBAT
 PN$(10)|Saved Parties||CHARACTER
 RA$(4)|Race|Character|global
+RD$|RAM Disk Path||global
 RM$|Realm||global
 SC$|Spell Type||COMBAT
 SD$|Spell Verb||COMBAT
