@@ -201,13 +201,17 @@ Monster artwork is drawn using basic lines, plus a standard Apple II shape table
 Machine Language Routines
 =========================
 
-These machine language programs were hand coded using the Apple Monitor ROM.  These codes are convoluted, due to the fact that repeatedly patching a program using the Monitor tends to result in a wild pattern of branches and jumps.
+These machine language programs were directly coded using the Apple Monitor ROM.  There was never any assembly language source.
 
-These programs are allowed to use gaps between blocks of instructions as local variable storage.  In other words, the program that is stored on disk actually has both instruction regions and data regions.  More generally, they tend to use any free space between $800 and $1FFF for variables.  The few bytes at the high end of this region are used most often.  Most of the programs also use $00-$06, which it should be noted overlaps with AppleSoft `JMP` continuation.
+***
+Who would do this?  Well, I did, but I was probably about 16, and couldn't afford an assembler, even had I understood the advantages.
+***
+
+These programs tend to use any free space between $800 and $1FFF (including gaps between instructions in the program itself) for variables.  The few bytes at the high end of this region are used most often.  Most of the programs also use $00-$06, which it should be noted overlaps with AppleSoft `JMP` continuation.
 
 These programs are self-editing.  In particular, they manipulate `LDA` and `STA` operands.  I have noted at least one case where `JMP` operands are also manipulated.  So the static picture of the code as seen in an editor has to be interpreted with care.
 
-Due to these complexities I will probably never fully recover the inner workings of these programs.  What is fairly easy to recover are the entry points, inputs and outputs, and rough pseudocode.
+I will probably never fully recover the inner workings of these programs.  What is fairly easy to recover are the entry points, inputs and outputs, and rough pseudocode.
 
 Program `S2`
 ------------
