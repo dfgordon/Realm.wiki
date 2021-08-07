@@ -70,13 +70,13 @@ Windows to ProDOS
 
 For ProDOS, there is no need for the python script, since the ProDOS directory structure already mirrors the repository organization.  In particular,
 
-* Windows side `source/DD.TXT` and `TITLE.PIC` go to the `REALM` (remove `.TXT`)
+* Windows side `basic-dos33/DD.TXT` and `TITLE.PIC` go to the `REALM` (remove `.TXT`)
 * Windows side `arrinea-maps` goes to `REALM/MAPS`
 * Windows side `exo-maps` goes to `REALM/XMAPS`
 * Windows side `artwork-squeezed` goes to `REALM/MONSTERS`
 * Windows side `machine-code` goes to `REALM/BIN`
 * Windows side `sprites` goes to `REALM/BIN`
-* Windows side `source/MONSTERS.TXT` goes to `REALM/MONSTERS/MONSTERS` (remove `.TXT`)
-* Windows side `source/PLIST.TXT` is not needed
+* Windows side `basic-dos33/MONSTERS.TXT` goes to `REALM/MONSTERS/MONSTERS` (remove `.TXT`)
+* Windows side `basic-dos33/PLIST.TXT` is not needed
 
 For the BASIC programs, one would need to develop a BASIC script generator similar to `DEPLOY0` etc., only modified for the ProDOS directory structure.

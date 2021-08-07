@@ -8,9 +8,7 @@ Wiki Contents
 
 [Installation Page](https://github.com/dfgordon/Realm/wiki/Installation) - installation to a vintage computer or emulator
 
-[Technical Page](https://github.com/dfgordon/Realm/wiki/Technical-Details) - inner workings of the code, original DOS 3.3 version
-
-[ProDOS Technical Page](https://github.com/dfgordon/realm/wiki/Technical-Details-ProDOS) - changes made in the ProDOS version
+[Technical Page](https://github.com/dfgordon/Realm/wiki/Technical-Details) - inner workings of the code
 
 [Deployment Page](https://github.com/dfgordon/Realm/wiki/Deployment) - how to deploy to disk images
 

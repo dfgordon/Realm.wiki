@@ -3,56 +3,101 @@ Technical Details of *Realm*
 
 This document deals with the game from a programmer's perspective.  If anyone is interested in playing the game, this may contain minor spoilers.
 
+*Realm* uses a combination of AppleSoft BASIC and MERLIN assembly language.  Party and configuration data is saved as text, while maps, sprites, and artwork are encoded as binary files.
+
+*Realm* works with either DOS 3.3 or ProDOS.  The DOS 3.3 version is distributed on four 5.25" floppy disks (or images).  It also works with Sider small volumes.  The ProDOS version can be run on a variety of mass storage devices.
+
 Memory Management
 =================
 
-*Realm* requires 48K of RAM and `DOS 3.3`.  The high level program is AppleSoft BASIC, but calls to directly coded machine language are used when performance is crucial.  Memory management is often explicit.  Memory usage is extremely tight, and programs have to be frequently swapped in and out from disk.
+*Realm* requires 48K of RAM.  Memory management is often explicit.  Memory usage is extremely tight, and programs have to be frequently swapped in and out from disk.
 
-Memory Map
-----------
+The upper 16K of the Apple \]\[ address space is occupied by I/O and ROM, leaving the lower 48K for RAM. Additional RAM can only be accessed via bank switching, which *Realm* does not do (the ProDOS version can use a RAM disk, however). Memory maps for the DOS 3.3 and ProDOS versions are slightly different, as shown below.
 
-The upper 16K of the Apple \]\[ address space is occupied by I/O and ROM, leaving the lower 48K for RAM. Additional RAM can only be accessed via bank switching, which *Realm* does not do (the ProDOS version can use a RAM disk, however). The memory map for an Apple \]\[ running *Realm* is shown in the table below.  Note especially that BASIC programs are loaded at a few different locations.
+Memory Map for DOS 3.3
+----------------------
 
 Address | Usage | Format
 --------|-------|-------
-$00-$06 | Used by Machine Code | Binary Data
+$00-$FF | All free ZP bytes are used | Binary Data
 $100-$1FF | Stack | System
 $200-$2FF | Input Buffer | System
-$300-$3B7 | Sound, `S2` | Machine Code
+$300-$3B3 | `SOUND` | Machine Code
 $400-$7FF | Text Screen | System
 $800-$9B0 | Outdoor Sprites | Binary Data
 $800-$AE8 | Town Sprites | Binary Data
 $800-$FFB | Dungeon Sprites + Brushes | Binary Data
-$B00-???? | Town Back Buffer | Binary Data
-$801-$10FF | Large Merchant Programs | AppleSoft BASIC
-$B01-$10FF | Small Merchant Programs | AppleSoft BASIC
+$801-$FFF | Large Merchant Programs | AppleSoft BASIC
+$B01-$FFF | Small Merchant Programs | AppleSoft BASIC
 $801-$3FFF | Character Utilities | AppleSoft BASIC
-$1000-???? | Dungeon Back Buffer | Binary Data
-$1000-$1504 | `CHAIN`(1) | AppleSoft BASIC
-$1100-$11FF | Artwork Painter, `SDP.INTRP` | Machine Code
-$1200-$136D | Calculations, `MRC3` | Machine Code
-$1400-???? | Dungeon Back Buffer | Binary Data
-$178E-$1FF5 | Terrain Painters(2) | Machine Code
+$1001-$14B0 | `CHAIN`(1) | AppleSoft BASIC
+$15AC-$163D | Artwork Painter, `SDP.INTRP` | Machine Code
+$163E-$1EFF | Map Painter, `MAP.INTRP` | Machine Code
+$1F00-$1FA9 | Submap Buffer for `MAP.INTRP` | Binary Data
+$1FC0-$1FD9 | Sprite Pointers for `MAP.INTRP` | Binary Data
+$1FEE-$1FFF | Parameters for `MAP.INTRP` | Binary Data
 $2000-$3FFF | Graphics Screen | Binary Data
 $4000-$6CFF | Main Programs | AppleSoft BASIC
-$6D00-$7FFF | BASIC Variables(3) | AppleSoft BASIC
-$8000-$8C7F | Map Data(4) | Binary Data
-$8C80-$9A98 | Monster Artwork(5) | Binary Data
-$9AA5-$BFFF | `DOS 3.3`(6) | System
+$6D00-$7FFF | BASIC Variables(2) | AppleSoft BASIC
+$8000-$8C7F | Map Data(3) | Binary Data
+$8C80-$9A98 | Monster Artwork(4) | Binary Data
+$9AA5-$BFFF | `DOS 3.3`(5) | System
 $C000-$CFFF | Input/Output | System
 $D000-$FFFF | Apple \]\[ ROM | System
 
 (1) This is not Apple's `CHAIN`
 
-(2) Largest range, `TOWN.INTRP2`
+(2) This is set using `LOMEM` and `HIMEM`
 
-(3) This is set using `LOMEM` and `HIMEM`
+(3) Largest range, outside maps
 
-(4) Largest range, outside maps
+(4) Largest range, `HYDRA`
 
-(5) Largest range, `HYDRA`
+(5) *Realm* sets `MAXFILES=1`, thereby gaining a little memory back from `DOS`
 
-(6) *Realm* sets `MAXFILES=1`, thereby gaining a little memory back from `DOS`
+Memory Map for ProDOS
+---------------------
+
+ProDOS consumes more memory than DOS 3.3.  As a result, when running under ProDOS, maps and artwork use overlapping memory, so that the dungeon map has to be saved and read back in before and after combat.  ProDOS also forbids loading binary files higher than BASIC variables.
+
+Address | Usage | Format
+--------|-------|-------
+$00-$FF | All free ZP bytes are used | Binary Data
+$100-$1FF | Stack | System
+$200-$2FF | Input Buffer | System
+$300-$3B3 | `SOUND` | Machine Code
+$400-$7FF | Text Screen | System
+$800-$9B0 | Outdoor Sprites | Binary Data
+$800-$AE8 | Town Sprites | Binary Data
+$800-$FFB | Dungeon Sprites + Brushes | Binary Data
+$801-$FFF | Large Merchant Programs | AppleSoft BASIC
+$B01-$FFF | Small Merchant Programs | AppleSoft BASIC
+$801-$3FFF | Character Utilities | AppleSoft BASIC
+$1001-$14B0 | `CHAIN`(1) | AppleSoft BASIC
+$15AC-$163D | Artwork Painter, `SDP.INTRP` | Machine Code
+$163E-$1EFF | Map Painter, `MAP.INTRP` | Machine Code
+$1F00-$1FA9 | Submap Buffer for `MAP.INTRP` | Binary Data
+$1FC0-$1FD9 | Sprite Pointers for `MAP.INTRP` | Binary Data
+$1FEE-$1FFF | Parameters for `MAP.INTRP` | Binary Data
+$2000-$3FFF | Graphics Screen | Binary Data
+$4000-$6CFF | Main Programs | AppleSoft BASIC
+$6E00-$7A7F | Map Data(2) | Binary Data
+$6D00-$7B18 | Monster Artwork (3) | Binary Data
+$7C00-$91FF | BASIC Variables (4) | AppleSoft BASIC
+$9200-$95FF | ProDOS file buffer (5) | System
+$9600-$BFFF | `BASIC.SYSTEM` | System
+$C000-$CFFF | Input/Output | System
+$D000-$FFFF | Apple \]\[ ROM | System
+
+(1) This is not Apple's `CHAIN`
+
+(2) Largest range, outside maps
+
+(3) Largest picture, `HYDRA`, 3608
+
+(4) We only set `LOMEM` and let ProDOS manage `HIMEM`
+
+(5) ProDOS moves `HIMEM` down $400 while a file is opened
 
 Chaining and Relocating BASIC Programs
 --------------------------------------
@@ -91,6 +136,7 @@ AK%(4)|Charisma|Character|global
 AP$(4,8)|Items|Character,Item|global
 AX$(4,16)|Spells|Character,Spell|global
 CL$(4)|Class|Character|global
+CL%(4)|Class Code|Character|global
 DV$(4)|Armor Ready|Character|global
 DW$(4)|Weapon Ready|Character|global
 DX$(4)|Spell Ready|Character|global
@@ -134,7 +180,7 @@ WR|Weapon Range||COMBAT
 WS%(4)|Slot Mappings|Disk|global
 WT%(4)|Max Level|Character|global
 WT%|Denizen Code||COMBAT,DUNGEON,TOWN
-WU(4)|Hit modifier|character|global
+WU%(7,7)|Proficiency Table|class code,weapon code|global
 WV%(4)|Volume Mappings|Disk|global
 WX%|Safe Dungeon Level (4)||DUNGEON
 WX%|Town Hostile||TOWN
@@ -161,33 +207,6 @@ Another issue is that the *Realm* chaining system does not preserve string liter
 
 `[0-9:]\s+\w+\$\s*(\(.+\))?\s+\=`
 
-Binary Data (Retired)
-------------------------
-
-In the original code, some binary flags were used in place of ordinary variables.  The 5 flags starting at $6CF0 were saved in the file `CK:PARTYNAME`.
-
-I decided to do away with this and put these in ordinary integer variables, so these are now replaced with `FL%` and `FG%(0)` through `FG%(5)`.
-
-Address | Decimal | Value | Meaning
---------|---------|------|------
-$1FFB | 8187 | 0 | walking
-| | 16 | sailing
-| | 32 | flying
-$6CF0 | 27888 | 0 | pyramid 1 not entered
-| | 8 | key 1 used
-| | 16 | prism 1 used
-$6CF1 | 27889 | 0 | pyramid 2 not entered
-| | 8 | key 2 used
-| | 16 | prism 2 used
-$6CF2 | 27890 | 0 | pyramid 3 not entered
-| | 8 | key 3 used
-| | 16 | prism 3 used
-$6CF3 | 27891 | binary | enlightened
-$6CF4 | 27892 | binary | power of light
-$6CF5 | 27893 | binary | altar 1
-$6CF6 | 27894 | binary | altar 2
-$6CF7 | 27895 | binary | altar 3
-
 Sprites and Shapes
 ==================
 
@@ -201,179 +220,48 @@ Monster artwork is drawn using basic lines, plus a standard Apple II shape table
 Machine Language Routines
 =========================
 
-These machine language programs were directly coded using the Apple Monitor ROM.  There was never any assembly language source.
+Starting with v1.4, machine language routines are derived from MERLIN assembly language.  These perform the same functions as the old Monitor routines, but with better efficiency, modularity, and extensibility.
 
-***
-Who would do this?  Well, I did, but I was probably about 16, and couldn't afford an assembler, even had I understood the advantages.
-***
-
-These programs tend to use any free space between $800 and $1FFF (including gaps between instructions in the program itself) for variables.  The few bytes at the high end of this region are used most often.  Most of the programs also use $00-$06, which it should be noted overlaps with AppleSoft `JMP` continuation.
-
-These programs are self-editing.  In particular, they manipulate `LDA` and `STA` operands.  I have noted at least one case where `JMP` operands are also manipulated.  So the static picture of the code as seen in an editor has to be interpreted with care.
-
-I will probably never fully recover the inner workings of these programs.  What is fairly easy to recover are the entry points, inputs and outputs, and rough pseudocode.
-
-Program `S2`
+Program `SOUND`
 ------------
 
-Address space: $300-$3B7
+Address space: $300-$3B3
 
-This is the code that produces the sounds.  It also contains the stack repair program from the AppleSoft BASIC reference manual.  It is not relocatable.
+This is the code that produces the sounds.  It also contains the stack repair program from the AppleSoft BASIC reference manual.
 
-These read and write to a few bytes of storage just below high resolution graphics page 1, in particular, $1FFD, $1FFE, and $1FFF (8189,8190,8191).
+As of this writing the BASIC code directly calls `RPRSTK`, `UPCHIRP`, `DNCHIRP`, `UPFAT`, and `SIREN`.
 
-Address | Decimal | Subroutine | Parameters
---------|---------|------------|------------
-$0300 | 768 | Up Chirp | 769,813
-$033D | 829 | Down Chirp | 830,881,886
-$037D | 893 | Single Bootfall
-$0390 | 912 | Oops Noise | $1FFF/8191=50
-$0399 | 921 | Pulse Speaker
-$039D | 925 | Double Bootfall
-$03AA | 938 | Stack Fixer
+Parameter | Address | Note
+--------|---------|-----------
+LOTONE | $06 | Period of the low tone in a chirp
+HITONE | $07 | Period of the high tone in a chirp
+CYCLES | $08 | Number of speaker pulses in a tone
+REPS | $09 | Repetitions of a chirp or siren
+RATE | $1E | Rate of change of the tone in a chirp
 
-The graphics interpreter `SDP.INTRP` uses locations $0300-$0303 for a callback.  As a result, whenever *Realm* calls `SDP.INTRP`, data is swapped in and out of locations $0300-$0303 before and after.
-
-Program `MRC3`
---------------
-
-Address space: $1200-$136D
-
-This is called from the terrain intepreters `DNGN.INTRP`, `TOWN.INTRP2`, and `OUTSIDE.INTRP`.  This is not called directly from BASIC. Perhaps this was an acronym for "Mordock's Realm Calculations."  The subroutine at $1342 appears to be no more than multiplying two bytes and putting the product in a word.
-
-Address | Decimal | Subroutine | Parameters
---------|---------|------------|------------
-$1200 | 4608 | Map row to screen address | in: $1BFF=1-9
-||| out: $13DE,$13DF=screen address
-$1342 | 4930 | Get sprite address | in: $00,$01=sprite size,sprite code
-||| out: $02,$03=offset to sprite
-
-Program `OUTSIDE.INTRP`
-----------------------
-
-Address space: $18F0-1BDF
-
-The outside interpreter is the simplest, all it has to do is paint the screen and allow or block movement.  There are no monsters, denizens, troves, or monologues.
-
-Address | Decimal | Subroutine | Parameters
---------|---------|------------|------------
-$18F0 | 6384 | Display Terrain | in: $1FFB=walk(0), sail($10), fly($20)
-||| in: $1FFC,$1FFD=map address
-||| in: $1FFE,$1FFF=X/2,Y
-||| out: $1FFA=moved(0), blocked($10)
-$1955 | | part of main, paint screen
-$1A24 | | LDA terrain code, map aligned to page |
-$1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
-||| in: $1FFC,$1FFD=map address
-||| in: $1FF9=is X odd
-||| out: $0300=terrain code
-
-Notes:
-* Map address is hard coded, but still must be input
-* Start of sprites hard coded as $800
-* Remember there are two columns per byte in the map
-* Locations $18FF and $1903 both hold the ether terrain code.  To block flight over mountains (e.g. in the Abyss) we can replace one of these with the mountain code.  The Astral spell can put any value greater than 15 in both places to allow ethereal travel.
-
-Rough pseudocode for call 6384:
-* load terrain code, if blocked exit
-* Decrement X and Y by 4
-* Set columns/2 and rows, $1BFE=#$05, $1BFF=#$09
-* Move $04, $05 to $13E0, $13E2 - unnecessary?
-* Loop on $1BFF
-* MRC3.$1200 (put screen address in $13DE,$13DF, using row stored in $1BFF)
-* Loop on $1BFE
-* Sprite size to $00, Terrain code to $01
-* MRC3.$1342 (store sprite offset in $02,$03)
-* Paint sprite onto screen
-
-Program `DNGN.INTRP`
-----------------------
-
-Address space: $1868-$1FED
-
-This interprets the dungeon map and paints the dungeon environment. It handles adjusting the map so that monsters either flee from the party or move toward them.  It finds the index to the treasure trove guarded by a special monster.
-
-Address | Decimal | Subroutine | Parameters
---------|---------|------------|------------
-$18F0 | 6384 | Display Terrain | in: $1FFB=monsters aggressive(0),fearful($10)
-||| in: $1FF9=is X odd
-||| in: $04,$05 = ?
-$1A24 | | LDA terrain code, map aligned to page |
-$1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
-$1BD8 | 7128 | Find Trove | in: $1FFA,$1FFB=current X/2,Y
-||| in: $1FFE,$1FFF=start search at X/2,Y
-||| in: $1FF9=is X odd
-||| in/out: $04=index to trove, init to 0
-||| in/out: $05=completion flag, init to 0
-
-Notes:
-* Must set `MRC3` $1202 to $1C, because vertical index is $1CFF instead of $1BFF.
-* There may be a bug where fleeing monsters sometimes disappear near edges of the map.  I can recall trying to figure this out in the retro-era, but at this point choose to regard it as part of the game.
-
-Program `TOWN.INTRP2`
-----------------------
-
-Address space: $178E-$1FF5
-
-This interprets the town map and the town denizens map and paints the town environment.  It handles causing the guards to pursue a party that runs afoul of the law.  It finds the monologue of a special denizen.
-
-It appears this routine makes use of a back buffer of the map at location $0B00, in connection with hostile guards.  I don't remember why this was done.
-
-Address | Decimal | Subroutine | Parameters
---------|---------|------------|------------
-$17D8 | | get back buffer address | in: $1FFC,$1FFD=main address
-||| out: $1AFD,$1AFE=backing address
-$1900 | 6400 | Display Terrain | in: $1FFE,$1FFF=X/2,Y
-||| in: $1FF9=is X odd
-||| in: $1FFC,$1FFD=map address
-||| in: $1FFB=walking (0) or sailing ($10)
-||| in: $1FF7=peaceful (0) or hostile ($10)
-||| out: $1FFA=moved(0) or blocked($10)
-$1A24 | | LDA terrain code, map aligned to page |
-$1AF8 | | load sprite byte | in: $1AF9,$1AFA
-$1AFC | | paint screen | in: $1AFD,$1AFE=screen address
-$1BA4 | 7076 | Get Terrain | in: $1FFE,$1FFF=X/2,Y
-||| in: $1FFC,$1FFD=map address
-||| in: $1FF9=is X odd
-||| out: $0300=terrain code
-$1BAD | | Out of bounds handler | out: LDA terrain
-$1C90 | 7312 | Find Monologue | in : $1FFE,$1FFF=start search at X/2,Y
-||| in : $1FFA,$1FFB=current X/2,Y
-||| in: $1FFC,$1FFD=map address
-||| in: $1FF9=is X odd
-||| in/out: $04=index to monologue, init to 0
-||| in/out: $05=completion flag, init to 0
-$1D23 | 7459 | Display Monologue | in : $04=index to monologue
-||| note: map address appears hard coded
-$1D69 | | LDA terrain code, arbitrary map address | in: $1FF9=is X odd
-||| in: $1FFC,$1FFD=map address
-||| in: $1FFE,$1FFF=X/2,Y
-$1FD5 | | Set map address $8352 |
-$1FE0 | | Set map address $8000 |
-
-Notes:
-* Map address is hard coded, but still must be input
-* Start of sprites hard coded as $800
-* Remember there are two columns per byte in the map
-
-Rough pseudocode for call 6400:
-* load terrain code, if blocked exit
-* load people code, if blocked exit
-* check hostility, if yes branch elsewhere
-* Decrement X and Y by 4
-* Set columns/2 and rows, $1BFE=#$05, $1BFF=#$09
-* Loop on $1BFF
-* MRC3.$1200 (put screen address in $13DE,$13DF, using row stored in $1BFF)
-* Loop on $1BFE
-* MRC3.$1342 (store sprite offset in $02,$03)
-* Paint sprite onto screen
+The effect of the parameters on the sounds can be explored using `SOUND.TEST` in the `editor` folder.
 
 Program `SDP.INTRP`
 -------------------
 
-Address space: $4B00-$4BFE
+Address space: $15AC-$163D
 
-This is `SDP.INTRP.E` from *SDP*, only loaded at $1100 (4352).  This renders a squeezed *SDP* picture loaded at $8C80.  There are subroutines in `OUTSIDE` and `DUNGEON` that set up the callback at $0300 with the picture address, and restore the sound program `S2`, which overlaps the same memory.  This is not needed in `TOWN` since the frame does not change upon entering or leaving.
+This is the artwork interpeter from *SDP*.  It renders a squeezed *SDP* picture by stepping through a list of drawing operations.  The only input is the address of the picture, stored in $06,$07.  Zero page locations $EB-$EF and $FA-$FB are used as variables.
+
+Program `MAP.INTRP`
+----------------------
+
+Address space: $163E-1EFF
+
+This is the most complex of the assembly language programs.  It performs the following functions:
+
+1. Paint or scroll the player's current view of the map on the screen.
+2. Allow or forbid the player's movement into a given map square.
+3. Handle movement or death of town and dungeon denizens.
+4. Retrieve the pointer to a treasure trove appropriate to the player's location.
+5. Display the monologue appropriate to the player's location.
+
+The map interpreter can be tested using `WALK.ALL` in the `editor` folder.  This program can also serve as a terrain editor of sorts.
 
 Realm Terrain
 ==============
@@ -404,7 +292,7 @@ Code|Town|Denizen|Outside|Dungeon
 Format of Map Files
 ===================
 
-All map files are loaded at location $8000 (32768). Each type of map consists of a packed sequence of nibbles which indicate the type of terrain located at a given grid point.  The nibbles are arranged like a FORTRAN array, where the first index runs East, the second index runs South, and the third index runs down into the ground if you happen to be in a dungeon.  The size of each type of map is as follows:
+Each type of map consists of a packed sequence of nibbles which indicate the type of terrain located at a given grid point.  The nibbles are arranged like a FORTRAN array, where the first index runs East, the second index runs South, and the third index runs down into the ground if you happen to be in a dungeon.  The size of each type of map is as follows:
 
 Type | Size
 -----|-----
@@ -417,23 +305,19 @@ Dungeon | 20 x 20 x 8*
 Outside
 --------
 
-The outside map files, `ARRINEA`, `FONKRAKIS`, `ABYSS`, and `WORNOTH`, consist simply of an 80 x 80 map. The maps change if any party acquires a ship, i.e., all parties share each other's ships. Maps are auto-saved upon entering a town or dungeon, while other party data is never auto-saved (this can lead to an inconsistency, but it is tolerable).
-
-***
-In the recovery state, each party had its own map of `ARRINEA`, and its own ships, but on the other hand, the game could not be saved in any other realm.  In the ProDOS version, each party has its own map of every realm, thanks to ample disk space.
-***
+The outside map files, `ARRINEA`, `FONKRAKIS`, `ABYSS`, and `WORNOTH`, consist simply of an 80 x 80 map.  Ships are part of the map.  With DOS 3.3, all parties share the same maps, and therefore also each other's ships. With ProDOS, each party has their own maps and ships.  In either version, maps are auto-saved upon entering a town or dungeon, while other party data is never auto-saved (this can lead to an inconsistency, but it is tolerable).
 
 Town
 ----
 
 The town map consists of a 40 x 40 terrain map, a 40 x 40 people map, the town name, and monologues attached to certain town inhabitants.  In particular,
 
-Address|Data|Length
+Offset|Data|Length
 -------|----|------
-32768-33567|Terrain Map|L=800
-33568-33617|Name|L=50
-33618-34417|People Map|L=800
-34418-35257|Monologues|L=120x7
+0|Terrain Map|800
+800|Name|50
+850|People Map|800
+1650|Monologues|120x7
 
 There are seven monologues each occupying 120 bytes.  They are associated with people codes 9-14 (“specials”) according to the order in which they appear in memory.  Thus, there should be no more than seven specials in a town.  The special must be replaced by a corpse if killed.  Adding, moving, or deleting corpses outside of this construct will break the monologue system.
 
@@ -457,11 +341,11 @@ Dungeon
 
 The dungeon map consists of a 20 x 20 x 8 map, the dungeon name, and a list of treasure.  The dungeon levels are not strictly limited to the nominal 20 x 20 rectangle, however.  The dungeon interpreter views the dungeon as a single 160 x 20 (rows x columns) level, in which the function of a ladder is to teleport the adventurer by 20 rows, either north or south.  The dungeon walls prevent the adventurer from simply walking between levels.  Although it is not exploited much, this system allows for a complex level topography.  It does require, however, limiting the user's view of the map, in order to maintain the illusion.
 
-Address | Data | Length
+Offset | Data | Length
 --------|------|-------
-32768-34367|Map|L=1600
-34368-34767|Treasure|L=80x5
-34768-34797|Name|L=30
+0|Map|1600
+1600|Treasure|80x5
+2000|Name|30
 
 There are five treasure troves each occupying 80 bytes.  Each treasure is a text description of several items separated by slashes.  For example,
 

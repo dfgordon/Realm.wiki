@@ -23,7 +23,7 @@ In either case set the emulator to use a color monitor (it may default to monoch
 Installing on Vintage Computers
 ===============================
 
-*Realm* has been tested on vintage hardware.  The available setup is an Apple //e (unenhanced) with 64K of RAM, but *Realm* should work on a 48K Apple \]\[ plus or higher.  The main question is what sort of data storage device to use.  Options that have been tested are as follows.
+*Realm* has been tested on vintage hardware.  *Realm* should work on a 48K Apple \]\[ plus or higher.  The main question is what sort of data storage device to use.  Options that have been tested are as follows.
 
 MicroDrive Turbo
 ================
@@ -98,7 +98,8 @@ The test setup can include combinations of:
 2. Disk II controller
 3. First Class Peripherals disk controller
 4. Standard 80 column card
-5. [MicroDrive Turbo](https://wiki.reactivemicro.com/MicroDrive/Turbo)
+5. Extended 80 column card
+6. [MicroDrive Turbo](https://wiki.reactivemicro.com/MicroDrive/Turbo)
 
 The available peripherals are:
 
