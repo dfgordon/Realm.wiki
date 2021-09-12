@@ -15,3 +15,5 @@ Wiki Contents
 [Walkthrough](https://github.com/dfgordon/Realm/wiki/Walkthrough) - how to get through the story
 
 [Screenshots](https://github.com/dfgordon/Realm/wiki/Screenshots) - some vintage Apple \]\[ graphics
+
+[Known Issues](https://github.com/dfgordon/Realm/wiki/Known-Issues) - problems or peculiarities

@@ -113,6 +113,10 @@ Note line `110` is not an infinite loop, it branches to a different line `110` f
 
 To save a BASIC program as a binary file, first get the starting address using `PEEK(103)` and `PEEK(104)`.  Get the ending address from `PEEK(175)` and `PEEK(176)`.  Calculate the length by subtracting the start from the end and type `BSAVE MYPROGRAM,A$XXXX,L$YYYY`, where `XXXX` and `YYYY` are the hex starting address and length, respectively.  The project includes deployment scripts to do this automatically.
 
+***
+There are some caveats with this approach, i.e., one has to be aware of which data is in variable space, and which data is in program space.
+***
+
 Variables
 ---------
 
@@ -137,6 +141,8 @@ AP$(4,8)|Items|Character,Item|global
 AX$(4,16)|Spells|Character,Spell|global
 CL$(4)|Class|Character|global
 CL%(4)|Class Code|Character|global
+DR%(4,3)|Index Ready|Character,Slot|global
+DT%(3)|Index Ready Temporary|Slot|local
 DV$(4)|Armor Ready|Character|global
 DW$(4)|Weapon Ready|Character|global
 DX$(4)|Spell Ready|Character|global
@@ -168,15 +174,18 @@ PG$|Program to Chain||local
 PM%(10)|Paralysis|Monster|COMBAT
 PN$(10)|Saved Parties||CHARACTER
 RA$(4)|Race|Character|global
-RD$|RAM Disk Path||global
+RB$|RAM Disk or BIN||global
+RD$|RAM Disk or PROG||global
 RM$|Realm||global
-SC$|Spell Type||COMBAT
-SD$|Spell Verb||COMBAT
-SE$|Spell Element||COMBAT
-WA|Weapon Damage||COMBAT
-WB|Weapon Hit||COMBAT
+SC$|Attack Type||COMBAT
+SD$|Attack Verb||COMBAT
+SE$|Attack Element (3)||COMBAT
+TV$|Trove||DUNGEON,COMBAT
+WA|Attack Damage||COMBAT
+WB|Base To Hit Chance||COMBAT
+WC|Total To Hit Chance||COMBAT
 WD%(4)|Drive Mappings|Disk|global
-WR|Weapon Range||COMBAT
+WR|Attack Range||COMBAT
 WS%(4)|Slot Mappings|Disk|global
 WT%(4)|Max Level|Character|global
 WT%|Denizen Code||COMBAT,DUNGEON,TOWN
@@ -197,6 +206,31 @@ ZA%(4)|Experience|Character|global
 (3) F=fire, I=ice, L=lightning, R=radiation, U=undead, M=psychic, P=poison, A=acid
 
 (4) Above this level monsters flee, below it they attack.
+
+Notes on Combat System
+----------------------
+
+The sign of a number is sometimes used to select from two alternative combat scenarios.  Once a negative number triggers an alternative, the sign is often changed back to positive at some point in the calculation.
+
+Spell damage, `WA`, scales with level if positive.  If negative, it does not scale with level.  Note that attacks with wands, staves, and rods, are treated as spell attacks.
+
+A weapon's to hit chance, `WB`, is subjected to a proficiency adjustment if positive.  If negative, it is subjected to a spell failure test instead.  Wands, staves, and rods, generally have `WB` negative.  The messages that are displayed during the attack are also affected.  The adjusted to-hit chance in every case is stored in `WC`.
+
+The exact calculation of `WC` is subject to change from version to version for balancing purposes.  As of this writing the calculation is
+
+```BASIC
+IF WB > 0 THEN WC = (WB - GA + AI%(A) + ZA%*2)*WU%(CL%(A),C)/9: WC = 100*WC/(80+0.4*WC)
+IF WB < 0 THEN WC = ABS(WB): IF SC$ = "P" OR SC$ = "T" THEN WC = WC - GA
+IF WC > 100 THEN WC = 100
+```
+
+The spell attack type `SC$` takes values `"I"` for immediate damage, `"T"` for temporary status effects, and `"P"` for permanent status effects.  Magical weapons use the same variable.
+
+A weapon's range, `WR`, takes values -1,0,1.  If `WR=0`, the weapon can only be used on the front lines.  If `WR=1`, the weapon can be used from any range.  If `WR=-1`, the weapon can only be used on the front lines, but can be thrown from the rear once, after which it is lost forever.
+
+The multiple attack counter, `MA`, can also be positive or negative.  If positive, multiple attacks will hit the same monster until it dies, and then proceed to the next monster.  If negative, the attacks hit random targets, except for the initial attack.
+
+The monster's base to-hit chance is in `GE`.  This is used for both regular and spell attacks.  The local variable `I` is set to a random number, and adjusted for armor and other protections, where the adjustments depend on the type of attack. The if `GE>I` the attack succeeds.
 
 AppleSoft Strings
 -----------------
@@ -325,16 +359,16 @@ Some monologues start with a control character.  This indicates that the monolog
 
 Control Character | Story Element | Realm
 ------------------|-----------------|------
-1/ctrl-A|Sage|Arrinea
-2/ctrl-B|Bakro|Arrinea
-5/ctrl-E|Archwizard|Arrinea
-6/ctrl-F|Alchemist|Any
-9/ctrl-I|Red prism|Fonkrakis
-12/ctrl-L|Baron X|Fonkrakis
-14/ctrl-N|Clear prism|Arrinea
-15/ctrl-O|Prodigy|Arrinea
-16/ctrl-P|Gaurdian|Wornoth
-18/ctrl-R|Gatemaster|Wornoth
+1|Sage|Arrinea
+2|Archwizard|Arrinea
+3|Alchemist|Any
+4|Baron X|Fonkrakis
+5|Bakro|Arrinea
+6|Red prism|Fonkrakis
+7|Clear prism|Arrinea
+8|Prodigy|Arrinea
+9|Gaurdian|Wornoth
+10|Gatemaster|Wornoth
 
 Dungeon
 -------

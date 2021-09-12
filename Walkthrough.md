@@ -123,6 +123,4 @@ Note on Cheats
 
 Because the source is open, if you know a little BASIC cheating is easy.  In particular, you can break execution, perform manipulations from the `FP` prompt, and then resume playing.  Here are a few hints on how to do this.
 
-First of all, while *Realm* is waiting for input, you cannot break, since `GET` is used for all input. Therefore you have to rapidly hit `Ctrl-C` between inputs, and to do this, it may be necessary to slow down the emulator.  Once you break, the easiest cheats are those which involve changing BASIC variables.  For example, you can easily give yourself any spell.  With a little more understanding, you can `POKE` your own values into the map buffer, allowing you to change the terrain, add or subtract monsters, etc..  Once finished cheating, you can usually use `CONT` to resume playing.
-
-There is one built in cheat that you can easily find yourself.
+First of all, while *Realm* is waiting for input, you cannot break, since `GET` is used for all input. Therefore you have to rapidly hit `Ctrl-C` between inputs, and to do this, it may be necessary to slow down the emulator.  Once you break, the easiest cheats are those which involve changing BASIC variables.  For example, you can easily give yourself any spell.  With a little more understanding, you can `POKE` your own values into the map buffer, allowing you to change the terrain, add or subtract monsters, etc..  Once finished cheating, you can usually use `CONT` to resume playing.  If not, you can reset the stack and use `HOME: GOTO 100`.

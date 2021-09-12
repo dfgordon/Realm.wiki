@@ -17,7 +17,7 @@ Well, the Dungeon of Darkness is only a few steps to the east, let's go in!  On 
 
 ![Goblin](Realm-goblin.PNG)
 
-A few more levels down and the monsters are no longer afraid of us.  These spectres managed to use their sleep spell on Gimli before Elendil dispelled them with the Holy Blade.
+A few more levels down and the monsters are no longer afraid of us.  These spectres managed to use their sleep spell on Aragorn before Elendil dispelled them with the Holy Blade.
 
 ![Spectre](Realm-spectre.PNG)
 
