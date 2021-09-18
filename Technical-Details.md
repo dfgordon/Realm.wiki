@@ -139,6 +139,7 @@ AJ%(4)|Stamina|Character|global
 AK%(4)|Charisma|Character|global
 AP$(4,8)|Items|Character,Item|global
 AX$(4,16)|Spells|Character,Spell|global
+BP$|Program directory||global
 CL$(4)|Class|Character|global
 CL%(4)|Class Code|Character|global
 DR%(4,3)|Index Ready|Character,Slot|global
