@@ -9,16 +9,28 @@ Notes on Apple \]\[
 * By convention, slot 6 is for floppy drives, and slot 7 is for hard drives.
 * From either BASIC prompt, type `PR#6` to boot to slot 6, drive 1, `PR#7` to boot to slot 7, drive 1, etc..
 
-Installing on Emulators
-=========================
+Running on Emulators
+====================
 
-First install an emulator on the modern computer, such as `AppleWin` or `Virtual ][`.  Then click on the links to the disk images in the [latest release](https://github.com/dfgordon/Realm/releases/latest) to download them.
+First install an emulator on the modern computer.  Then click on the links to the disk images in the [latest release](https://github.com/dfgordon/Realm/releases/latest) to download them.
 
-If you want to use ProDOS (recommended), virtually insert the 800K floppy into a suitable emulated drive. In `Virtual ][`, this is done by attaching an `OmniDrive`.  In `AppleWin`, use the `Disks` tab in the configuration window to configure the 800K floppy as a hard drive.
+Just about any Apple II emulator will allow you to insert (virtually) `realm-dos33-setup.woz` into an emulated 5.25 inch drive and boot.  The specific process depends on the emulator.  Once the setup program is running follow the steps and the prompts.  This mode of play will involve disk swapping.
 
-If you want to use DOS 3.3, virtually insert the setup disk image into the emulated `disk ][` drive, which will be available by default in either `AppleWin` or `Virtual ][`.
+Some emulators can also emulate a 3.5 inch drive, in which case you can boot `realm-prodos.woz` and play without having to swap disks.  Even if the emulator cannot emulate a 3.5 inch drive, you can sometimes still use `realm-prodos.po` (see `OmniDrive` in `Virtual ][`, and disk configuration in `AppleWin`).  This represents the 3.5 inch disk as a logical volume.
 
-In either case set the emulator to use a color monitor (it may default to monochrome), then command the emulator to boot the virtual computer (there should be a button).
+Video
+=====
+
+Counter-intuitively, the artwork looks best on an old-style display with significant artifacts (because the artifacts were part of the artist's toolkit).  Some emulators can adjust the rendering on your modern display to look like an old one.  Set the video emulation to color TV if possible.
+
+Installing on Emulated Hard Drives
+==================================
+
+If you already have your emulator setup with a hard drive, you can copy *Realm* onto that same hard drive using the installer disks.  Insert `realm-install-1` and boot it (with the hard drive still mounted).  You will be prompted to select the install location and to insert the other two install disks in turn.  Once the installation is finished, navigate to the `REALM` directory and run `START.REALM` to play the game.  This can be done from BASIC or using a menu driven interface like `BITSY BYE`.
+
+You can upgrade an existing installation by selecting the old `REALM` directory as the install location.  This will preserve the old configuration and parties.
+
+Please note *Realm* requires `BASIC.SYSTEM`.
 
 Installing on Vintage Computers
 ===============================
@@ -28,21 +40,14 @@ Installing on Vintage Computers
 MicroDrive Turbo
 ================
 
-This is probably the most playable.
+This is probably the most playable.  There are two possibilities.
 
-If you have the MicroDrive *and* Floppy Emu, *and* your disk controller can handle 800K floppies, it is probably best to first copy the disk image to the Floppy Emu (see below), and then run a copy program on the vintage computer to move the `REALM` directory to the MicroDrive.  Otherwise, read on.
+1. If you have the MicroDrive *and* Floppy Emu, copy the installer disks to the Floppy Emu (see below), and then run the installer from the Floppy Emu.
 
-CAUTION: the following assumes there is about 600K of free space on the CF card volume.  Also, you may want to take steps to backup the MicroDrive.
-
-The first step is to use [CiderPress](https://a2ciderpress.com/) to copy the CF card ProDOS volume to the Windows computer.  Remove the CF card from the MicroDrive Turbo, and put it in your CF card reader. If Windows offers to format the card, do **not** let it. Run CiderPress, and open the `Volume copier (open volume)` option under the `Tools` menu.  This will let you create a disk image of the volume.
-
-Next set up an emulator (e.g. [AppleWin](https://github.com/AppleWin/AppleWin)) to boot from the ProDOS volume image you just created.  Virtually "insert" the 800K floppy disk image of *Realm* by whatever means the emulator provides (you may need to treat it as a hard drive).  Use a copy program running on the emulator to copy the `REALM` directory from the 800K floppy to the ProDOS volume (there is probably a copy program on the ProDOS volume itself).  In testing, `REALM` was copied to the root directory, but others should also work.
-
-Finally run the `Volume Copier (open volume)` again, but this time check the write-enable box, and copy the disk image of the CF card volume back onto the CF card itself.  Eject the CF card from Windows and put it back in the MicroDrive Turbo.
-
-Finally turn on the vintage computer and boot the MicroDrive.  If `Bitsy Bye` comes up, select the `REALM` folder, and then select `START.REALM`.  If you get a prompt type `RUN REALM/START.REALM`
-
-Please note *Realm* requires `BASIC.SYSTEM`.
+2. Otherwise use [CiderPress](https://a2ciderpress.com/) and a CF card reader
+    * Remove the CF card from the MicroDrive Turbo, and put it in your CF card reader. If Windows offers to format the card, do **not** let it. Run CiderPress, and open the `Volume copier (open volume)` option under the `Tools` menu.  This will let you create a disk image of the volume.
+    * Now that you have a hard drive image, use the [emulator procedure](#installing-on-emulated-hard-drives) to install *Realm* on the image.
+    * Finally run the `Volume Copier (open volume)` again, but this time check the write-enable box, and copy the disk image of the CF card volume back onto the CF card itself.  Eject the CF card from Windows and put it back in the MicroDrive Turbo.
 
 Floppy Emu
 ==========
@@ -64,47 +69,12 @@ If you have a disk controller that supports 3.5 inch floppy drives, configure th
 Sider Hard Drive
 ================
 
-In the following we assume you have some way to work with floppies, such as the Floppy Emu (or perhaps you have somehow got *Realm* onto real floppies).
-
-We assume you have access to various disk utilities such as the ProDOS `FILER`, `COPYIIPLUS`, or the Sider utilities.
-
-If you are missing the Sider utilities, or any other Apple \]\[ software, a wide range of disk images can be found on [Asimov](https://www.apple.asimov.net).
-
 Sider DOS 3.3
 -------------
 
-To install on the Sider's DOS 3.3 small volume partitions, use the `Image Copy` utility provided by First Class Peripherals to copy the four *Realm* disk images to the four small volume partitions of your choice.  Then (as an example) get to the `FP` prompt and type `RUN GUTEN TAG,S7,D1,V5`, supposing the Sider is in slot 7, and the setup disk image was copied to volume 5.  When the *Realm* setup menu comes up, use the `CONFIGURE` option to assign the proper volume numbers to the four *Realm* disks (**this must be done first**).  When you deploy your party, you can reboot, get to the `FP` prompt, and type `RUN GUTEN TAG,S7,D1,V2`, assuming the master disk is volume 2.
-***
-As a historical note, this configuration was the *Realm* development platform at the close of the retro-era.  The use of `GUTEN TAG` in the greeting program does not come from Germany, but rather my high school German class in California.
-***
+To install on the Sider's DOS 3.3 small volume partitions, use the `Image Copy` utility provided by First Class Peripherals to copy the four *Realm* disks to the four small volume partitions of your choice.  Then (as an example) get to the `FP` prompt and type `RUN GUTEN TAG,S7,D1,V5`, supposing the Sider is in slot 7, and the setup disk image was copied to volume 5.  When the *Realm* setup menu comes up, use the `CONFIGURE` option to assign the proper volume numbers to the four *Realm* disks (**this must be done first**).  When you deploy your party, you can reboot, get to the `FP` prompt, and type `RUN GUTEN TAG,S7,D1,V2`, assuming the master disk is volume 2.
+
 Sider ProDOS
 ------------
 
-To install on one of the Sider's ProDOS partitions, you must copy the `REALM` directory from the 3.5 inch floppy disk image to the Sider.  This is straightforward if you have a disk controller that supports 3.5 inch floppy drives.
-
-If you have the standard disk II controller, copy the subdirectories onto separate 5.25 inch floppies, and then use these to reconstruct the `REALM` directory on the Sider in piecemeal fashion.
-
-If you choose to put `REALM` on `/HARD2` (the second Sider partition), you may want to put `BASIC.SYSTEM` there as well.
-
-If the computer has 128K, playability can be improved by enabling the RAM disk during configuration.
-
-
-Vintage Test Setup Combinations
-===============================
-
-The test setup can include combinations of:
-
-1. Orbital Systems CP/M card
-2. Disk II controller
-3. First Class Peripherals disk controller
-4. Standard 80 column card
-5. Extended 80 column card
-6. [MicroDrive Turbo](https://wiki.reactivemicro.com/MicroDrive/Turbo)
-
-The available peripherals are:
-
-1. [Floppy Emu](https://www.bigmessowires.com/floppy-emu/)
-2. Sider Hard Drive (still working!)
-3. CH products joystick (still working!)
-
-Real floppy drives are not available for testing.  I do still have a few disks, but no idea of their status.
+This can be done the same way as the MicroDrive, i.e., run the installer from the Floppy Emu.
