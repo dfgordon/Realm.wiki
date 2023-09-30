@@ -102,25 +102,26 @@ $D000-$FFFF | Apple \]\[ ROM | System
 Chaining and Relocating BASIC Programs
 --------------------------------------
 
-A means of moving BASIC programs around in memory during program execution allows disjoint regions of memory to be utilized.  The main use of this is to swap machine code with merchant programs.  This avoids the need to reload the entire `TOWN` program every time the user makes a purchase (which would be very slow on vintage hardware).
+A means of moving BASIC programs around in memory during program execution allows disjoint regions of memory to be utilized.  The main use of this is to swap machine code with merchant programs.  This avoids the need to reload the entire `TOWN` program every time the user makes a purchase (which would be very slow on real floppy disks).
 
 The Applesoft interpreter uses little-endian addresses stored in zero page to find the start and end of a BASIC program.  The start of the program is stored at location 103, and the end of the program is stored at location 175.  The interpreter does not seem to need the end of the program to run it, but it is definitely needed when editing or saving.  In order to chain one program into another (load a new program that remembers the variables from the old one), we load a binary file that contains a BASIC program, and spoof the interpreter into branching to the new program:
 
     100 BLOAD NEXTPROGRAM,A$4001: REM LOAD PROGRAM AT ADDRESS $4001
     110 POKE 16384,0: POKE 103,1: POKE 104,64: GOTO 110
 
-Note line `110` is not an infinite loop, it branches to a different line `110` from another program.  Always follow the `POKE` commands with `GOTO`, on the same line.  Do not overwrite the old program's memory with the new one.
+Note line `110` is not an infinite loop, it branches to a different line `110` from another program.  For this to work the following must be adhered to:
+* the `GOTO` command should follow the `POKE` commands on the same line
+* make sure every program is preceded by zero in memory
+  - this is `POKE 16384,0` in the example
+* line numbers involved in the branch must satisfy `INT(L1/256) >= INT(L2/256)`, where `L1` is the current line and `L2` is the destination
+  - this assures the interpreter will start the line number search at (103)
 
 To save a BASIC program as a binary file, first get the starting address using `PEEK(103)` and `PEEK(104)`.  Get the ending address from `PEEK(175)` and `PEEK(176)`.  Calculate the length by subtracting the start from the end and type `BSAVE MYPROGRAM,A$XXXX,L$YYYY`, where `XXXX` and `YYYY` are the hex starting address and length, respectively.  The project includes deployment scripts to do this automatically.
-
-***
-There are some caveats with this approach, i.e., one has to be aware of which data is in variable space, and which data is in program space.
-***
 
 Variables
 ---------
 
-In AppleSoft BASIC, variables are scoped by program.  Apple provided the `CHAIN` program to hand off variables to a new program.  Rather than use Apple's `CHAIN`, *Realm* relies on the code relocation strategy discussed above, which also happens to preserve variables (but see note on strings below).
+In AppleSoft BASIC, variables are scoped by program.  Apple provided the `CHAIN` program to hand off variables to a new program.  Rather than use Apple's `CHAIN`, *Realm* relies on the code relocation strategy discussed above, which preserves variables as long as they don't point to program space.
 
 An important consequence of this is that all variables are essentially global.  Scoping is entirely dependent on programmer discipline.  To make things more difficult, only the the first two letters of a variable name are significant in AppleSoft.
 
@@ -233,23 +234,29 @@ The multiple attack counter, `MA`, can also be positive or negative.  If positiv
 
 The monster's base to-hit chance is in `GE`.  This is used for both regular and spell attacks.  The local variable `I` is set to a random number, and adjusted for armor and other protections, where the adjustments depend on the type of attack. The if `GE>I` the attack succeeds.
 
-AppleSoft Strings
------------------
+Special Considerations
+----------------------
 
-There are various well known bugs in AppleSoft.  One issue is that strings can become corrupted.  To save storage, string variables share common data (e.g., if two strings are the same).  When space runs out a garbage collector tries to dispose of unreferenced data.  Unfortunately this process is buggy.  The workaround is to invoke the garbage collector *before* space runs out.  The strategy employed in *Realm* is to run `FRE(0)` when swapping programs, and before intensive string operations.
+*Realm* sacrifices a few features of Applesoft in order to work the way it does.
 
-Another issue is that the *Realm* chaining system does not preserve string literals.  When assigning a string that needs to be persistent, we use seemingly extraneous expressions, e.g., `RM$ = "ARR"+"INEA"`, or `AP$(A,L) = LEFT$(A$+" ",LEN(A$))`, to force the interpreter to copy the string.  The following regular expression is useful when using a modern editor to find all AppleSoft string assignments:
+The `STR$` function cannot be used, because the *Realm* machine code frequently writes to location `$FF` in zero page.  This location is also used by the Applesoft intepreter, but only if `STR$` is called.
+
+The chaining system does not preserve string literals.  When assigning a string that needs to be persistent, we use seemingly extraneous expressions, e.g., `RM$ = "ARR"+"INEA"`, or `AP$(A,L) = LEFT$(A$+" ",LEN(A$))`, to force the interpreter to copy the string from program space to variable space.  The following regular expression is useful when using a modern editor to find all AppleSoft string assignments:
 
 `[0-9:]\s+\w+\$\s*(\(.+\))?\s+\=`
+
+User defined functions `DEF FN...` are never used, as of this writing.  Like strings, user functions exist in program space, but unlike strings, there is no simple way to move them to variable space.  After chaining it might or might not be necessary to re-define the function, depending on what has been overwritten.
+
+The garbage collection strategy employed in *Realm* is to run `FRE(0)` when swapping programs, and before intensive string operations.
 
 Sprites and Shapes
 ==================
 
-Terrain maps are drawn using 14x12 bitmap sprites, similar to [*SDP*](https://github.com/dfgordon/SDP) fast shapes.  In the Apple II high resolution screen buffer, a byte of memory is organized as seven binary pixels, packed horizontally, plus a color bit. Color is determined by the color bit along with details of pixel placement.  The whole sprite takes 24 bytes.  The pixels are stored as two columns of bytes, first the left 7x12 set of pixels, followed by the right 7x12 set of pixels.
+Terrain maps are drawn using 14x12 bitmap sprites.  In the Apple II high resolution screen buffer, a byte of memory is organized as seven binary pixels, packed horizontally, plus a color bit. Color is determined by the color bit along with details of pixel placement.  The whole sprite takes 24 bytes.  The pixels are stored as two columns of bytes, first the left 7x12 set of pixels, followed by the right 7x12 set of pixels.
 
 Sprites are found packed in three files, `OUTSPS` (outside terrain), `TWNSPS` (town terrain and denizens), and `DNGNSPS` (dungeon terrain).  There is no header or metadata, the sprites are simply packed in order of ascending terrain code (0-15). In `OUTSPS` this is followed by two sprites for representing the party, one for flying, one for walking.  In `TWNSPS`, there is a only a sprite for a walking party, followed by sprites for 14 town denizens.  In `DNGNSPS` the walking party is sprite 17.  For some reason there is a townsman as sprite 16.
 
-Monster artwork is drawn using basic lines, plus a standard Apple II shape table.  The shape table is the basic brush set `D0` in *SDP*.  In Realm, the `D0` data is actually embedded in `DNGNSPS`, at offset $200.
+Monster artwork is drawn using basic lines, plus a standard Apple II shape table.  The shape table is the basic brush set `D0` in [*SDP*](https://github.com/dfgordon/SDP).  In Realm, the `D0` data is actually embedded in `DNGNSPS`, at offset $200.
 
 
 Machine Language Routines
