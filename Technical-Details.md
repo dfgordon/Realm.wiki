@@ -102,14 +102,16 @@ $D000-$FFFF | Apple \]\[ ROM | System
 Chaining and Relocating BASIC Programs
 --------------------------------------
 
-A means of moving BASIC programs around in memory during program execution allows disjoint regions of memory to be utilized.  The main use of this is to swap machine code with merchant programs.  This avoids the need to reload the entire `TOWN` program every time the user makes a purchase (which would be very slow on real floppy disks).
+*Realm* sometimes switches between BASIC programs loaded into disjoint regions of memory.  This allows large programs to stay in memory while running a smaller program, e.g., merchant programs can be run without having to subsequently reload the larger `TOWN` program.  This optimization matters when real floppy disk access times are involved.
 
 The Applesoft interpreter uses little-endian addresses stored in zero page to find the start and end of a BASIC program.  The start of the program is stored at location 103, and the end of the program is stored at location 175.  The interpreter does not seem to need the end of the program to run it, but it is definitely needed when editing or saving.  In order to chain one program into another (load a new program that remembers the variables from the old one), we load a binary file that contains a BASIC program, and spoof the interpreter into branching to the new program:
 
-    100 BLOAD NEXTPROGRAM,A$4001: REM LOAD PROGRAM AT ADDRESS $4001
-    110 POKE 16384,0: POKE 103,1: POKE 104,64: GOTO 110
+```BASIC
+  100 PRINT CHR$(4);"BLOAD NEXTPROGRAM,A$4001": REM LOAD PROGRAM AT ADDRESS $4001
+  110 POKE 16384,0: POKE 103,1: POKE 104,64: GOTO 110
+```
 
-Note line `110` is not an infinite loop, it branches to a different line `110` from another program.  For this to work the following must be adhered to:
+Here, the `BLOAD` is only necessary if the program is not already loaded.  Note line `110` is not an infinite loop, it branches to a different line `110` from another program.  For this to work the following must be adhered to:
 * the `GOTO` command should follow the `POKE` commands on the same line
 * make sure every program is preceded by zero in memory
   - this is `POKE 16384,0` in the example
@@ -117,6 +119,9 @@ Note line `110` is not an infinite loop, it branches to a different line `110` f
   - this assures the interpreter will start the line number search at (103)
 
 To save a BASIC program as a binary file, first get the starting address using `PEEK(103)` and `PEEK(104)`.  Get the ending address from `PEEK(175)` and `PEEK(176)`.  Calculate the length by subtracting the start from the end and type `BSAVE MYPROGRAM,A$XXXX,L$YYYY`, where `XXXX` and `YYYY` are the hex starting address and length, respectively.  The project includes deployment scripts to do this automatically.
+
+Applesoft Programs
+==================
 
 Variables
 ---------
