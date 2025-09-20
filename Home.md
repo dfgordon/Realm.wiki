@@ -1,7 +1,7 @@
 Welcome to the Realm wiki!
 --------------------------
 
-*Realm* is a never before released retro adventure game for the Apple \]\[ line of computers, recovered from a vintage hard drive in 2021, and re-worked to be friendly to modern methods of running Apple \]\[ software.  It has been tested on [Virtual II](https://www.virtualii.com/), [AppleWin](https://github.com/AppleWin/AppleWin), and a vintage Apple //e (unenhanced).
+*Realm* is a never before released retro adventure game for the Apple \]\[ line of computers, recovered from a vintage hard drive in 2021, and re-worked to be friendly to modern methods of running Apple \]\[ software.  It has been tested with several emulators, and in a few configurations of a real Apple //e.
 
 Wiki Contents
 -------------

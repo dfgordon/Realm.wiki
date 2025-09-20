@@ -13,10 +13,10 @@ Preliminaries
 
 Start by cloning the *Realm* repository.  Next install [a2kit](https://github.com/dfgordon/a2kit).  If you have the [rust toolchain](https://rust-lang.github.io/rustup/index.html), you can simply type `cargo install a2kit`, which should work on a wide variety of platforms.  You can also download an executable from the [release page](https://github.com/dfgordon/a2kit/releases).  If you use `cargo`, the path is taken care of automatically, otherwise don't forget to put `a2kit` where the shell can find it.
 
-Deploy Full Release
--------------------
+Deploy All
+----------
 
-The full release script will create a directory with the following contents
+The deploy script will create a directory with the following contents
 
 * DOS 3.3 master, dungeon, monster, and setup disks in WOZ format
 * ProDOS 800K disk in WOZ format
@@ -26,21 +26,10 @@ The full release script will create a directory with the following contents
 To run the script, navigate to the `scripts` directory in the *Realm* project directory. Type
 
 ```sh
-python deploy-release.py <x.x.x> <proj_path> <distro_path>
+python deploy.py <x.x.x> <proj_path> <distro_path>
 ```
 
 Replace `<x.x.x>` with the version (this only affects the directory name).  For `<proj_path>` you will presumably have `..` (parent).  The `<distro_path>` is where the `Realm-vxxx` directory will be created.  If it already exists you are prompted to overwrite.
-
-Targeted Release
-----------------
-
-The `deploy-release.py` script is a wrapper for three other scripts: `deploy-installer.py`, `deploy-dos33.py`, and `deploy-prodos.py`.  Any of these can be run independently to produce a subset of the disk images.  The command line arguments are the same for all three:
-
-```sh
-python deploy-<target>.py <img_type> <proj_path> <distro_path>
-```
-
-The `<img_type>` can be `woz`, `do`, or `po`.  The `<proj_path>` is the same as above.  The `<distro_path>` is *not* the same as above, in particular, an enclosing directory is *not* created, and there is no check against overwriting.
 
 Gotchas
 -------
